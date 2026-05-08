@@ -1,0 +1,18 @@
+lỗi đầu tiên: <div class="flex border-b border-outline-variant mb-6 gap-8">
+<button class="pb-3 border-b-2 border-secondary text-secondary font-bold text-sm tracking-wide">Kiểm kê theo Vị trí</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all">Kiểm kê theo Mã hàng</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all">Xử lý chênh lệch</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all">Phiếu điều chỉnh tồn</button>
+</div> bấm vào các mục nó phải hiển thị theo đúng tài liệu excel và word đã gửi từ trước hiện tại bấm vào nó hiện ra trang trắng tinh tao cần nó hiển thị đủ thông tin giống như tên của nó và hiển thị đúng thông tin của nó trong tài liệu quanlykiemke.html 
+
+lỗi thứ 2: 
+<div class="flex items-center gap-8 mb-8 border-b border-slate-200">
+<button class="pb-3 border-b-2 border-blue-600 text-blue-600 font-bold text-body-md">Sản phẩm chuẩn</button>
+<button class="pb-3 text-slate-400 hover:text-slate-600 transition-colors text-body-md">Quản lý mã tạm</button>
+</div> bấm vào các mục nó phải hiển thị theo đúng tài liệu excel và word đã gửi từ trước hiện tại bấm vào nó hiện ra trang trắng tinh tao cần nó hiển thị đủ thông tin giống như tên của nó và hiển thị đúng thông tin của nó trong tài liệu khaibaosanpham.html
+
+
+lỗi thứ 3: <div class="flex gap-sm mb-lg border-b border-slate-200">
+<button class="px-xl py-md text-body-md font-semibold text-blue-600 border-b-2 border-blue-600">Cấu hình chung</button>
+<button class="px-xl py-md text-body-md font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-50 transition-colors">Cấu hình Mail</button>
+</div> bbấm vào các mục nó phải hiển thị theo đúng tài liệu excel và word đã gửi từ trước hiện tại bấm vào nó hiện ra trang trắng tinh tao cần nó hiển thị đủ thông tin giống như tên của nó và hiển thị đúng thông tin của nó trong tài liệu cauhinhhethong.html

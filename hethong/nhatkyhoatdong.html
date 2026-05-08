@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Log - Vĩnh Giang WMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#091426",
+                    "on-secondary-container": "#fefcff",
+                    "on-surface-variant": "#45474c",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-variant": "#e0e3e5",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-surface": "#191c1e",
+                    "secondary-fixed": "#d8e2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed": "#002113",
+                    "primary-fixed": "#d8e3fb",
+                    "on-primary-fixed": "#111c2d",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#0058be",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "outline-variant": "#c5c6cd",
+                    "on-tertiary-container": "#00a472",
+                    "on-secondary-fixed": "#001a42",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "tertiary": "#00190e",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1e293b",
+                    "primary-fixed-dim": "#bcc7de",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#8590a6",
+                    "secondary-container": "#2170e4",
+                    "outline": "#75777d",
+                    "tertiary-container": "#00301e",
+                    "background": "#f7f9fb",
+                    "surface-tint": "#545f73",
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-primary": "#bcc7de",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "base": "4px",
+                    "gutter": "20px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "h3": ["Inter"], "h2": ["Inter"], "body-lg": ["Inter"], "h1": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "data-mono": ["ui-monospace"]
+            },
+            "fontSize": {
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-900 dark:bg-black border-r border-slate-800 flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-white tracking-tight">WMS Vĩnh Giang</h1>
+<div class="mt-6 flex items-center space-x-3 p-3 bg-slate-800/40 rounded-xl">
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-blue-500" data-alt="A professional headshot of a middle-aged Asian man with a friendly expression, wearing a crisp white business shirt. The background is a softly blurred modern office interior with warm wooden accents and bright natural light. The overall aesthetic is clean, professional, and corporate, aligning with a leadership role in logistics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIvgB2UJMX4CHZ4bJ6_oC4o1RDL54GBxfEZuCwyeWrmAg_CROzt4C-tudtnlv1cAOy8ztCbY_qjCyFwFZOhQNKuKG0wtquWgBKYb8WQOu8KOfEa0Mtw1oXYehOnJVJCMWTtEF7UOVElnyfv4ubcAHnfhNO5otuQUfi2cJzEG3u9SSck0UzYEU1VMN-yExs7vhVa4WAQwP7bJpgMtwDTpSnq2Z9c5G1BRpDmdPBY15sODnA_REqeOibs0yhGgUXrqTMQVXS2fONtI0"/>
+<div class="flex flex-col">
+<span class="text-white font-semibold text-sm">Nguyễn Văn A</span>
+<span class="text-blue-400 text-xs font-medium uppercase tracking-wider">Quản lý</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto scrollbar-hide">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="../dashboard/dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Bảng điều khiển</span>
+</a>
+<!-- Nhập kho -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+<span class="text-sm">Nhập kho</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../nhapkho/phieunhapkho.html">Phiếu Nhập kho</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../nhapkho/quanlypallet.html">Quản lý Pallet</a>
+</div></div>
+</div>
+<!-- Vận hành -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="forklift">forklift</span>
+<span class="text-sm">Vận hành</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../vanhanh/vanhanhxenang.html">Vận hành Xe nâng</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../vanhanh/theodoikhuchoxuat.html">Theo dõi Khu chờ xuất</a>
+</div></div>
+</div>
+<!-- Tồn kho &amp; BC -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm">Tồn kho &amp; BC</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../tonkhovabaocao/tracuutonkho.html">Tra cứu Tồn kho</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../tonkhovabaocao/hethongbaocao.html">Hệ thống Báo cáo</a>
+</div></div>
+</div>
+<!-- Kiểm kê -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="text-sm">Kiểm kê</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../kiemke/quanlykiemke.html">Quản lý Kiểm kê</a>
+</div></div>
+</div>
+<!-- Hệ thống -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm">Hệ thống</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200 rotate-180">expand_more</span>
+</button>
+<div class="pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/khaibaosanpham.html">Khai báo Sản phẩm</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/quanlynguoidung.html">Quản lý Người dùng</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/cauhinhhethong.html">Cấu hình Hệ thống</a>
+<a class="block py-2 px-2 text-sm text-white font-semibold transition-colors" href="../hethong/nhatkyhoatdong.html">Nhật ký hoạt động</a>
+</div></div>
+</div>
+</nav>
+<div class="px-4 mt-auto pt-6 border-t border-slate-800 space-y-1">
+<a class="flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="">Thông báo</span>
+</div>
+<span class="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">12</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="../taikhoan/canhan.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="">Hồ sơ</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-500/10 transition-colors duration-200" href="../taikhoan/dangnhap.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Header -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 z-40 flex items-center justify-between px-8">
+<div class="flex items-center space-x-4">
+<h2 class="text-h2 font-h2 text-primary">Nhật ký hoạt động</h2>
+<div class="h-4 w-px bg-slate-300"></div>
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="calendar_today">calendar_today</span>
+05/05/2026 | 15:00
+</span>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="relative text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 flex h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 pb-12 px-8 min-h-screen">
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-label-md text-slate-500 uppercase tracking-widest">Tổng hoạt động hôm nay</p>
+<span class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</span>
+</div>
+<h3 class="text-h1 font-h1 text-slate-900">156</h3>
+<p class="text-body-sm text-emerald-600 font-medium mt-2 flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                    +12% so với hôm qua
+                </p>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 border-l-4 border-red-500 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-label-md text-slate-500 uppercase tracking-widest">Thay đổi nhạy cảm</p>
+<span class="bg-red-50 text-red-600 p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</span>
+</div>
+<h3 class="text-h1 font-h1 text-red-600">8</h3>
+<p class="text-body-sm text-slate-400 mt-2 italic">Cần được kiểm soát ngay</p>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-label-md text-slate-500 uppercase tracking-widest">Người dùng hoạt động</p>
+<span class="bg-emerald-50 text-emerald-600 p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</span>
+</div>
+<h3 class="text-h1 font-h1 text-slate-900">18</h3>
+<p class="text-body-sm text-slate-500 mt-2">Đang kết nối phiên làm việc</p>
+</div>
+</div>
+<!-- Filters Toolbar -->
+<div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm mb-6 flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[240px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-md border-slate-200 focus:ring-blue-500 focus:border-blue-500 text-sm" placeholder="Tìm kiếm hành động, ID hoặc người thực hiện..." type="text"/>
+</div>
+<select class="rounded-md border-slate-200 text-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 min-w-[160px]">
+<option>Loại hành động</option>
+<option>Sửa pallet</option>
+<option>Duyệt phiếu</option>
+<option>Xóa dữ liệu</option>
+</select>
+<select class="rounded-md border-slate-200 text-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 min-w-[160px]">
+<option>Người thực hiện</option>
+<option>Nguyễn Văn A</option>
+<option>Trần Thị B</option>
+</select>
+<div class="flex items-center space-x-2">
+<input class="rounded-md border-slate-200 text-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500" type="date"/>
+<span class="text-slate-400">—</span>
+<input class="rounded-md border-slate-200 text-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500" type="date"/>
+</div>
+<button class="bg-blue-600 text-white px-4 py-2 rounded-md font-medium text-sm flex items-center hover:bg-blue-700 transition-colors ml-auto">
+<span class="material-symbols-outlined mr-2 text-sm" data-icon="download">download</span>
+                Xuất báo cáo
+            </button>
+</div>
+<!-- Audit Log Table -->
+<div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Thời gian</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Người thực hiện</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Vai trò</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Hành động</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Đối tượng</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold">Chi tiết</th>
+<th class="px-6 py-4 text-label-md text-slate-500 uppercase tracking-widest font-semibold text-center">Mức độ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 16:05</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Nguyễn Văn A</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Quản lý</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Sửa pallet sau xác nhận</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">PL260504.001</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Sửa SL SKU001 từ 20 → 18</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Nhạy cảm</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 15:50</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Trần Thị B</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Nhân viên kho</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Quét mã vạch nhập kho</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">NK-2026-055</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Xác nhận nhận 50 thùng SP-01</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Bình thường</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 15:15</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Lê Văn C</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Giám sát</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Thay đổi vị trí lưu kho</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">Z-A1-05</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Chuyển Zone A sang Zone B cho Pallet P102</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Quan trọng</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 14:45</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Nguyễn Văn A</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Quản lý</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Đăng nhập hệ thống</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">User: Admin_A</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">IP: 192.168.1.45</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Bình thường</span>
+</td>
+</tr>
+<!-- Row 5 (Sensitive) -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 14:30</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Nguyễn Văn A</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Quản lý</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Duyệt phiếu điều chỉnh tồn</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">DC-2026-003</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Điều chỉnh -2 SKU001 tại A-01-03</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Nhạy cảm</span>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 14:10</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Hoàng Thị D</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Nhân viên kho</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Tạo lệnh đóng gói</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">PK-110292</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Gộp 3 đơn hàng vào kiện gỗ L</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Bình thường</span>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 13:45</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Phạm Văn E</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Nhân viên IT</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">Cập nhật tham số hệ thống</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">CONFIG_MAIN</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">Thay đổi thời gian timeout từ 30m lên 60m</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Quan trọng</span>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-data-mono text-body-sm text-slate-600">05/05/2026 13:20</td>
+<td class="px-6 py-4 text-body-md font-semibold text-slate-900">Nguyễn Văn A</td>
+<td class="px-6 py-4 text-body-sm text-slate-500">Quản lý</td>
+<td class="px-6 py-4 text-body-sm font-medium text-slate-700">In lại tem nhãn lỗi</td>
+<td class="px-6 py-4 font-data-mono text-body-sm text-blue-600">LBL-990-2</td>
+<td class="px-6 py-4 text-body-sm text-slate-600">In lại 45 tem SKU-A cho lô hàng 04/05</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Bình thường</span>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+<span class="text-body-sm text-slate-500">Hiển thị 1-8 / 156 hoạt động</span>
+<div class="flex items-center space-x-1">
+<button class="p-2 rounded-md hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all text-slate-400">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-md bg-blue-600 text-white font-semibold text-sm">1</button>
+<button class="w-8 h-8 rounded-md hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all text-slate-600 text-sm">2</button>
+<button class="w-8 h-8 rounded-md hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all text-slate-600 text-sm">3</button>
+<span class="text-slate-400 px-2">...</span>
+<button class="w-8 h-8 rounded-md hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all text-slate-600 text-sm">20</button>
+<button class="p-2 rounded-md hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 transition-all text-slate-400">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ml-64 bg-slate-50 border-t border-slate-200 py-4 px-8 flex justify-between items-center text-slate-500 text-xs font-mono">
+<div class="flex items-center space-x-4">
+<span class="font-bold text-slate-900">Vĩnh Giang Logistics</span>
+<span class="text-slate-300">|</span>
+<span class="">Version 2.4.0-release</span>
+<span class="text-slate-300">|</span>
+<span class="">Phiên bản: v1.0</span>
+</div>
+<div class="flex items-center space-x-6">
+<span class="">Cập nhật lần cuối: 05/05/2026 15:00</span>
+<div class="flex space-x-4">
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Hỗ trợ</a>
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Tài liệu</a>
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Chính sách bảo mật</a>
+</div>
+</div>
+</footer>
+<script src="../shared/wms-interactions.js"></script>
+</body></html>

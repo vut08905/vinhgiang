@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WMS Vĩnh Giang - Quản lý Kiểm kê</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#091426",
+                    "on-secondary-container": "#fefcff",
+                    "on-surface-variant": "#45474c",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-variant": "#e0e3e5",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-surface": "#191c1e",
+                    "secondary-fixed": "#d8e2ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed": "#002113",
+                    "primary-fixed": "#d8e3fb",
+                    "on-primary-fixed": "#111c2d",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#0058be",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "outline-variant": "#c5c6cd",
+                    "on-tertiary-container": "#00a472",
+                    "on-secondary-fixed": "#001a42",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "tertiary": "#00190e",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1e293b",
+                    "primary-fixed-dim": "#bcc7de",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#8590a6",
+                    "secondary-container": "#2170e4",
+                    "outline": "#75777d",
+                    "tertiary-container": "#00301e",
+                    "background": "#f7f9fb",
+                    "surface-tint": "#545f73",
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-primary": "#bcc7de",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "base": "4px",
+                    "gutter": "20px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "h3": ["Inter"], "h2": ["Inter"], "body-lg": ["Inter"], "h1": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "data-mono": ["ui-monospace"]
+            },
+            "fontSize": {
+                    "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-slate-900 dark:bg-black border-r border-slate-800 flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-bold text-white tracking-tight">WMS Vĩnh Giang</h1>
+<div class="mt-6 flex items-center space-x-3 p-3 bg-slate-800/40 rounded-xl">
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border-2 border-blue-500" data-alt="A professional headshot of a middle-aged Asian man with a friendly expression, wearing a crisp white business shirt. The background is a softly blurred modern office interior with warm wooden accents and bright natural light. The overall aesthetic is clean, professional, and corporate, aligning with a leadership role in logistics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIvgB2UJMX4CHZ4bJ6_oC4o1RDL54GBxfEZuCwyeWrmAg_CROzt4C-tudtnlv1cAOy8ztCbY_qjCyFwFZOhQNKuKG0wtquWgBKYb8WQOu8KOfEa0Mtw1oXYehOnJVJCMWTtEF7UOVElnyfv4ubcAHnfhNO5otuQUfi2cJzEG3u9SSck0UzYEU1VMN-yExs7vhVa4WAQwP7bJpgMtwDTpSnq2Z9c5G1BRpDmdPBY15sODnA_REqeOibs0yhGgUXrqTMQVXS2fONtI0"/>
+<div class="flex flex-col">
+<span class="text-white font-semibold text-sm">Nguyễn Văn A</span>
+<span class="text-blue-400 text-xs font-medium uppercase tracking-wider">Quản lý</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto scrollbar-hide">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="../dashboard/dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Bảng điều khiển</span>
+</a>
+<!-- Nhập kho -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+<span class="text-sm">Nhập kho</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../nhapkho/phieunhapkho.html">Phiếu Nhập kho</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../nhapkho/quanlypallet.html">Quản lý Pallet</a>
+</div></div>
+</div>
+<!-- Vận hành -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="forklift">forklift</span>
+<span class="text-sm">Vận hành</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../vanhanh/vanhanhxenang.html">Vận hành Xe nâng</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../vanhanh/theodoikhuchoxuat.html">Theo dõi Khu chờ xuất</a>
+</div></div>
+</div>
+<!-- Tồn kho &amp; BC -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm">Tồn kho &amp; BC</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../tonkhovabaocao/tracuutonkho.html">Tra cứu Tồn kho</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../tonkhovabaocao/hethongbaocao.html">Hệ thống Báo cáo</a>
+</div></div>
+</div>
+<!-- Kiểm kê -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="text-sm">Kiểm kê</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200 rotate-180">expand_more</span>
+</button>
+<div class="pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-white font-semibold transition-colors" href="../kiemke/quanlykiemke.html">Quản lý Kiểm kê</a>
+</div></div>
+</div>
+<!-- Hệ thống -->
+<div class="nav-group">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-180')">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm">Hệ thống</span>
+</div>
+<span class="material-symbols-outlined text-sm arrow transition-transform duration-200">expand_more</span>
+</button>
+<div class="hidden pl-9 space-y-1 mt-1 border-l border-slate-800 ml-5"><div class="py-1">
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/khaibaosanpham.html">Khai báo Sản phẩm</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/quanlynguoidung.html">Quản lý Người dùng</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/cauhinhhethong.html">Cấu hình Hệ thống</a>
+<a class="block py-2 px-2 text-sm text-slate-400 hover:text-white transition-colors" href="../hethong/nhatkyhoatdong.html">Nhật ký hoạt động</a>
+</div></div>
+</div>
+</nav>
+<div class="px-4 mt-auto pt-6 border-t border-slate-800 space-y-1">
+<a class="flex items-center justify-between px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="">Thông báo</span>
+</div>
+<span class="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">12</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors duration-200" href="../taikhoan/canhan.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="">Hồ sơ</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-500/10 transition-colors duration-200" href="../taikhoan/dangnhap.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- HEADER -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 z-40 flex items-center justify-between px-8">
+<div class="flex items-center space-x-4">
+<h2 class="text-h2 font-h2 text-primary">Quản lý Kiểm kê</h2>
+<div class="h-4 w-px bg-slate-300"></div>
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="calendar_today">calendar_today</span>
+05/05/2026 | 15:00
+</span>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="relative text-slate-500 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 flex h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="ml-64 pt-24 pb-12 px-8 min-h-screen">
+<!-- Tabs Navigation -->
+<div class="flex border-b border-outline-variant mb-6 gap-8" data-tab-group="kiemke">
+<button class="pb-3 border-b-2 border-secondary text-secondary font-bold text-sm tracking-wide" data-tab="vitri">Kiểm kê theo Vị trí</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all" data-tab="mahang">Kiểm kê theo Mã hàng</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all" data-tab="chenhlech">Xử lý chênh lệch</button>
+<button class="pb-3 border-b-2 border-transparent text-outline hover:text-on-surface font-medium text-sm transition-all" data-tab="dieuchinh">Phiếu điều chỉnh tồn</button>
+</div>
+<div data-tab-panel="kiemke" data-tab-id="vitri">
+<!-- Metric Cards -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Tổng phiếu</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold">15</span>
+<span class="text-sm font-medium text-outline">Phiếu</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1 border-l-4 border-l-yellow-500">
+<p class="text-label-md text-yellow-700 uppercase tracking-wider">Đang kiểm</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-yellow-600">3</span>
+<span class="text-sm font-medium text-yellow-600/60">Tăng 5%</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1 border-l-4 border-l-error">
+<p class="text-label-md text-error uppercase tracking-wider">Có chênh lệch</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-error">4</span>
+<span class="text-sm font-medium text-error/60">Cần xử lý</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-1 border-l-4 border-l-emerald-500">
+<p class="text-label-md text-emerald-700 uppercase tracking-wider">Hoàn thành</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-emerald-600">8</span>
+<span class="text-sm font-medium text-emerald-600/60">Đã chốt</span>
+</div>
+</div>
+</div>
+<!-- Tool Bar -->
+<div class="bg-white p-4 rounded-t-xl border border-outline-variant flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">location_on</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg text-sm focus:ring-secondary/20" placeholder="Tìm theo vị trí..." type="text"/>
+</div>
+<select class="bg-surface border border-outline-variant rounded-lg text-sm px-4 py-2 min-w-[140px]">
+<option>Tất cả trạng thái</option>
+<option>Chênh lệch</option>
+<option>Khớp</option>
+<option>Đang kiểm</option>
+<option>Chờ kiểm</option>
+</select>
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-2">
+<span class="material-symbols-outlined text-outline text-sm px-1">calendar_today</span>
+<input class="border-none bg-transparent text-sm py-2 focus:ring-0" type="date"/>
+<span class="text-outline mx-1">-</span>
+<input class="border-none bg-transparent text-sm py-2 focus:ring-0" type="date"/>
+</div>
+</div>
+<button class="bg-secondary text-white px-5 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-secondary/20 hover:bg-secondary-container transition-colors" data-modal-open="modal-tao-phieu-kiemke">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                Tạo phiếu kiểm kê
+            </button>
+</div>
+<!-- Data Table -->
+<div class="bg-white border-x border-b border-outline-variant overflow-hidden rounded-b-xl shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-on-surface-variant font-semibold text-xs uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Mã Phiếu</th>
+<th class="px-6 py-4">Khu vực / Vị trí</th>
+<th class="px-6 py-4">Nhân viên</th>
+<th class="px-6 py-4">Ngày bắt đầu</th>
+<th class="px-6 py-4">Trạng thái</th>
+<th class="px-6 py-4">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Selected/Open -->
+<tr class="bg-blue-50/50">
+<td class="px-6 py-4 font-bold text-secondary">KK-2026-001</td>
+<td class="px-6 py-4">A-Zone / R-102-A</td>
+<td class="px-6 py-4">Trần Văn B</td>
+<td class="px-6 py-4">05/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-error-container text-error text-[11px] font-bold uppercase tracking-tight">Chênh lệch</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Thu gọn</button>
+</td>
+</tr>
+<!-- Detail View for KK-2026-001 -->
+<tr class="bg-blue-50/30">
+<td class="px-12 py-6 border-y border-blue-100" colspan="6">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">list_alt</span>
+                                        Chi tiết chênh lệch Pallet tại vị trí R-102-A
+                                    </h4>
+<div class="flex gap-3">
+<button class="bg-white border border-secondary text-secondary font-bold px-4 py-1.5 rounded-lg text-sm hover:bg-secondary hover:text-white transition-colors">Tạo phiếu điều chỉnh</button>
+<button class="bg-secondary text-white font-bold px-4 py-1.5 rounded-lg text-sm shadow-md shadow-secondary/10">Gửi kết quả kiểm kê</button>
+</div>
+</div>
+<div class="overflow-hidden border border-blue-200 rounded-lg">
+<table class="w-full text-sm">
+<thead class="bg-blue-100/50 text-secondary">
+<tr>
+<th class="px-4 py-2 font-semibold">Pallet ID</th>
+<th class="px-4 py-2 font-semibold">Mã hàng (SKU)</th>
+<th class="px-4 py-2 font-semibold">Tồn hệ thống</th>
+<th class="px-4 py-2 font-semibold">Thực tế</th>
+<th class="px-4 py-2 font-semibold">Chênh lệch</th>
+<th class="px-4 py-2 font-semibold">Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-blue-100">
+<td class="px-4 py-3 font-mono">PL-99201</td>
+<td class="px-4 py-3">SKU001 - Sắt thép H1</td>
+<td class="px-4 py-3 font-mono">10</td>
+<td class="px-4 py-3 font-mono text-error font-bold">8</td>
+<td class="px-4 py-3"><span class="text-error font-bold">-2</span></td>
+<td class="px-4 py-3 text-on-surface-variant italic">Mất tem pallet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low">
+<td class="px-6 py-4 font-bold text-primary">KK-2026-002</td>
+<td class="px-6 py-4">B-Zone / L-055-B</td>
+<td class="px-6 py-4">Lê Thị C</td>
+<td class="px-6 py-4">05/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-tight">Khớp</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low">
+<td class="px-6 py-4 font-bold text-primary">KK-2026-003</td>
+<td class="px-6 py-4">A-Zone / R-105-A</td>
+<td class="px-6 py-4">Nguyễn Hoàng D</td>
+<td class="px-6 py-4">05/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-yellow-100 text-yellow-700 text-[11px] font-bold uppercase tracking-tight">Đang kiểm</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low">
+<td class="px-6 py-4 font-bold text-primary">KK-2026-004</td>
+<td class="px-6 py-4">C-Zone / M-012-K</td>
+<td class="px-6 py-4">Phạm Minh E</td>
+<td class="px-6 py-4">04/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold uppercase tracking-tight">Chờ kiểm</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low">
+<td class="px-6 py-4 font-bold text-primary">KK-2026-005</td>
+<td class="px-6 py-4">A-Zone / R-200-F</td>
+<td class="px-6 py-4">Trần Văn B</td>
+<td class="px-6 py-4">04/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-error-container text-error text-[11px] font-bold uppercase tracking-tight">Chênh lệch</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low">
+<td class="px-6 py-4 font-bold text-primary">KK-2026-006</td>
+<td class="px-6 py-4">B-Zone / L-010-C</td>
+<td class="px-6 py-4">Lê Thị C</td>
+<td class="px-6 py-4">03/05/2026</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-tight">Khớp</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Placeholder -->
+<div class="px-6 py-4 bg-surface-container-lowest flex items-center justify-between">
+<p class="text-sm text-outline">Hiển thị 6 trên tổng số 15 phiếu</p>
+<div class="flex gap-2">
+<button class="p-1.5 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-1.5 border border-secondary bg-secondary text-white rounded-lg text-xs font-bold w-8 h-8">1</button>
+<button class="p-1.5 border border-outline-variant rounded-lg text-xs font-bold w-8 h-8 hover:bg-surface-container">2</button>
+<button class="p-1.5 border border-outline-variant rounded-lg text-xs font-bold w-8 h-8 hover:bg-surface-container">3</button>
+<button class="p-1.5 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+</div>
+<!-- TAB: Kiểm kê theo Mã hàng -->
+<div data-tab-panel="kiemke" data-tab-id="mahang" style="display:none">
+<div class="bg-white p-4 rounded-t-xl border border-outline-variant flex flex-wrap items-center justify-between gap-4">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-72">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+      <input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg text-sm" placeholder="Tìm theo mã hàng (SKU)..." type="text"/>
+    </div>
+    <select class="bg-surface border border-outline-variant rounded-lg text-sm px-4 py-2">
+      <option>Tất cả trạng thái</option><option>Chênh lệch</option><option>Khớp</option><option>Đang kiểm</option>
+    </select>
+  </div>
+</div>
+<div class="bg-white border-x border-b border-outline-variant overflow-hidden rounded-b-xl shadow-sm">
+  <table class="w-full text-left border-collapse">
+    <thead class="bg-surface-container-low text-on-surface-variant font-semibold text-xs uppercase tracking-wider">
+      <tr><th class="px-6 py-4">Mã hàng (SKU)</th><th class="px-6 py-4">Tên hàng</th><th class="px-6 py-4">Tồn HT</th><th class="px-6 py-4">Thực tế</th><th class="px-6 py-4">Chênh lệch</th><th class="px-6 py-4">Số vị trí</th><th class="px-6 py-4">Trạng thái</th><th class="px-6 py-4">Thao tác</th></tr>
+    </thead>
+    <tbody class="divide-y divide-outline-variant">
+      <tr class="hover:bg-surface-container-low"><td class="px-6 py-4 font-bold text-secondary">SKU001</td><td class="px-6 py-4">Tivi Sony Bravia 55"</td><td class="px-6 py-4 font-mono">167</td><td class="px-6 py-4 font-mono text-error font-bold">165</td><td class="px-6 py-4"><span class="text-error font-bold">-2</span></td><td class="px-6 py-4">4</td><td class="px-6 py-4"><span class="px-2 py-1 rounded-full bg-error-container text-error text-[11px] font-bold">Chênh lệch</span></td><td class="px-6 py-4"><button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button></td></tr>
+      <tr class="hover:bg-surface-container-low"><td class="px-6 py-4 font-bold text-primary">SKU002</td><td class="px-6 py-4">Tủ lạnh Samsung 300L</td><td class="px-6 py-4 font-mono">90</td><td class="px-6 py-4 font-mono">90</td><td class="px-6 py-4"><span class="text-emerald-600 font-bold">0</span></td><td class="px-6 py-4">2</td><td class="px-6 py-4"><span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Khớp</span></td><td class="px-6 py-4"><button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button></td></tr>
+      <tr class="hover:bg-surface-container-low"><td class="px-6 py-4 font-bold text-primary">SKU003</td><td class="px-6 py-4">Máy giặt LG Door-in-Door</td><td class="px-6 py-4 font-mono">130</td><td class="px-6 py-4 font-mono">130</td><td class="px-6 py-4"><span class="text-emerald-600 font-bold">0</span></td><td class="px-6 py-4">3</td><td class="px-6 py-4"><span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Khớp</span></td><td class="px-6 py-4"><button class="text-secondary hover:underline text-sm font-semibold">Chi tiết</button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<!-- TAB: Xử lý chênh lệch -->
+<div data-tab-panel="kiemke" data-tab-id="chenhlech" style="display:none">
+<div class="bg-white p-4 rounded-t-xl border border-outline-variant flex items-center justify-between">
+  <h3 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-error">warning</span>Danh sách phiếu có chênh lệch cần xử lý</h3>
+</div>
+<div class="bg-white border-x border-b border-outline-variant overflow-hidden rounded-b-xl shadow-sm">
+  <table class="w-full text-left border-collapse">
+    <thead class="bg-surface-container-low text-on-surface-variant font-semibold text-xs uppercase tracking-wider">
+      <tr><th class="px-6 py-4">Mã Phiếu KK</th><th class="px-6 py-4">Vị trí</th><th class="px-6 py-4">SKU</th><th class="px-6 py-4">Tồn HT</th><th class="px-6 py-4">Thực tế</th><th class="px-6 py-4">Chênh lệch</th><th class="px-6 py-4">Ghi chú</th><th class="px-6 py-4">Thao tác</th></tr>
+    </thead>
+    <tbody class="divide-y divide-outline-variant">
+      <tr class="bg-red-50/30"><td class="px-6 py-4 font-bold text-error">KK-2026-001</td><td class="px-6 py-4">R-102-A</td><td class="px-6 py-4">SKU001</td><td class="px-6 py-4 font-mono">10</td><td class="px-6 py-4 font-mono text-error font-bold">8</td><td class="px-6 py-4"><span class="text-error font-bold">-2</span></td><td class="px-6 py-4 italic text-on-surface-variant">Mất tem pallet</td><td class="px-6 py-4"><button class="bg-secondary text-white px-3 py-1 rounded text-xs font-bold" data-modal-open="modal-tao-phieu-dieuchinh">Tạo phiếu ĐC</button></td></tr>
+      <tr class="bg-red-50/30"><td class="px-6 py-4 font-bold text-error">KK-2026-005</td><td class="px-6 py-4">R-200-F</td><td class="px-6 py-4">SKU004</td><td class="px-6 py-4 font-mono">45</td><td class="px-6 py-4 font-mono text-error font-bold">43</td><td class="px-6 py-4"><span class="text-error font-bold">-2</span></td><td class="px-6 py-4 italic text-on-surface-variant">Hàng hư hỏng</td><td class="px-6 py-4"><button class="bg-secondary text-white px-3 py-1 rounded text-xs font-bold" data-modal-open="modal-tao-phieu-dieuchinh">Tạo phiếu ĐC</button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<!-- TAB: Phiếu điều chỉnh tồn -->
+<div data-tab-panel="kiemke" data-tab-id="dieuchinh" style="display:none">
+<div class="bg-white p-4 rounded-t-xl border border-outline-variant flex items-center justify-between">
+  <h3 class="text-sm font-bold flex items-center gap-2"><span class="material-symbols-outlined text-secondary">edit_note</span>Phiếu điều chỉnh tồn kho</h3>
+  <button class="bg-secondary text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2" data-modal-open="modal-tao-phieu-dieuchinh"><span class="material-symbols-outlined text-lg">add_circle</span>Tạo phiếu điều chỉnh</button>
+</div>
+<div class="bg-white border-x border-b border-outline-variant overflow-hidden rounded-b-xl shadow-sm">
+  <table class="w-full text-left border-collapse">
+    <thead class="bg-surface-container-low text-on-surface-variant font-semibold text-xs uppercase tracking-wider">
+      <tr><th class="px-6 py-4">Mã phiếu ĐC</th><th class="px-6 py-4">Phiếu KK gốc</th><th class="px-6 py-4">SKU</th><th class="px-6 py-4">Loại ĐC</th><th class="px-6 py-4">SL điều chỉnh</th><th class="px-6 py-4">Người tạo</th><th class="px-6 py-4">Trạng thái</th><th class="px-6 py-4">Thao tác</th></tr>
+    </thead>
+    <tbody class="divide-y divide-outline-variant">
+      <tr class="hover:bg-surface-container-low"><td class="px-6 py-4 font-bold text-secondary">DC-2026-001</td><td class="px-6 py-4">KK-2026-001</td><td class="px-6 py-4">SKU001</td><td class="px-6 py-4"><span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs font-bold">Giảm</span></td><td class="px-6 py-4 font-mono font-bold text-error">-2</td><td class="px-6 py-4">Nguyễn Văn A</td><td class="px-6 py-4"><span class="px-2 py-1 rounded-full bg-yellow-100 text-yellow-700 text-[11px] font-bold">Chờ duyệt</span></td><td class="px-6 py-4"><button class="text-secondary hover:underline text-sm font-semibold">Xem</button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<!-- Modal: Tạo phiếu kiểm kê -->
+<div id="modal-tao-phieu-kiemke" data-modal class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/50 backdrop-blur-sm">
+<div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4">
+<div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-blue-50 rounded-t-2xl">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-secondary">add_circle</span>Tạo phiếu kiểm kê</h3>
+<button data-modal-close class="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-6 space-y-4">
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Loại kiểm kê <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"><option>Kiểm kê theo Vị trí</option><option>Kiểm kê theo Mã hàng</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Phạm vi kiểm kê <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"><option>Tổng kiểm kê kho</option><option>Kiểm kê từng khu vực</option><option>Kiểm kê theo dãy/kệ/ô</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Khu vực / Vị trí</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" placeholder="VD: A-Zone / R-102-A"/></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Nhân viên kiểm kê <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"><option>-- Chọn nhân viên --</option><option>Trần Văn B</option><option>Lê Thị C</option><option>Nguyễn Hoàng D</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Ghi chú</label><textarea class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" rows="2" placeholder="Ghi chú..."></textarea></div>
+</div>
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl">
+<button data-modal-close class="px-5 py-2 border border-slate-300 text-slate-600 rounded-lg text-sm font-semibold hover:bg-slate-100">Hủy</button>
+<button class="px-5 py-2 bg-secondary text-white rounded-lg text-sm font-semibold hover:opacity-90">Tạo phiếu</button>
+</div>
+</div>
+</div>
+<!-- Modal: Tạo phiếu điều chỉnh tồn kho -->
+<div id="modal-tao-phieu-dieuchinh" data-modal class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/50 backdrop-blur-sm">
+<div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto mx-4">
+<div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-blue-50 rounded-t-2xl">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2"><span class="material-symbols-outlined text-secondary">edit_note</span>Tạo phiếu điều chỉnh tồn kho</h3>
+<button data-modal-close class="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-200"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-6 space-y-4">
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Phiếu kiểm kê gốc <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"><option>-- Chọn phiếu KK --</option><option>KK-2026-001 (Vị trí A-Zone)</option><option>KK-2026-002 (Mã hàng SKU003)</option><option>KK-2026-003 (Toàn kho)</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Mã SKU <span class="text-red-500">*</span></label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none" placeholder="VD: SKU001, SKU002..."/></div>
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Loại điều chỉnh <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"><option>Tăng (+)</option><option>Giảm (-)</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Số lượng điều chỉnh <span class="text-red-500">*</span></label>
+<input type="number" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none" placeholder="0"/></div>
+</div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Vị trí kho</label>
+<input class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none" placeholder="VD: R-102-A"/></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Lý do điều chỉnh <span class="text-red-500">*</span></label>
+<select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none"><option>-- Chọn lý do --</option><option>Chênh lệch kiểm kê</option><option>Hàng hư hỏng / hết hạn</option><option>Sai số liệu nhập</option><option>Điều chuyển nội bộ</option><option>Khác</option></select></div>
+<div><label class="block text-sm font-semibold text-slate-700 mb-1">Ghi chú</label>
+<textarea class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-200 focus:border-blue-500 outline-none" rows="2" placeholder="Nhập ghi chú bổ sung..."></textarea></div>
+</div>
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl">
+<button data-modal-close class="px-5 py-2 border border-slate-300 text-slate-600 rounded-lg text-sm font-semibold hover:bg-slate-100">Hủy</button>
+<button class="px-5 py-2 bg-secondary text-white rounded-lg text-sm font-semibold hover:opacity-90 flex items-center gap-2"><span class="material-symbols-outlined text-sm">check_circle</span>Tạo phiếu</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="ml-64 bg-slate-50 border-t border-slate-200 py-4 px-8 flex justify-between items-center text-slate-500 text-xs font-mono">
+<div class="flex items-center space-x-4">
+<span class="font-bold text-slate-900">Vĩnh Giang Logistics</span>
+<span class="text-slate-300">|</span>
+<span class="">Version 2.4.0-release</span>
+<span class="text-slate-300">|</span>
+<span class="">Phiên bản: v1.0</span>
+</div>
+<div class="flex items-center space-x-6">
+<span class="">Cập nhật lần cuối: 05/05/2026 15:00</span>
+<div class="flex space-x-4">
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Hỗ trợ</a>
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Tài liệu</a>
+<a class="hover:text-blue-600 hover:underline transition-all" href="#">Chính sách bảo mật</a>
+</div>
+</div>
+</footer>
+<script src="../shared/wms-interactions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const firstTab = document.querySelector('[data-tab-group="kiemke"] [data-tab]');
+  if (firstTab) firstTab.click();
+});
+</script>
+</body></html>

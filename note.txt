@@ -1,0 +1,5 @@
+1. UC-AUTH-05 ma trận phân quyền chưa có 
+2. UC-MD-01 khai báo sản phẩm thiếu xuất excel vị trí khai báo sản phẩm chưa hợp lý nó ở trong chương hệ thống 
+3. UC-MD-01 thiếu các trường ở thêm sản phẩm trong đường dẫn hệ thống/khai báo sản phẩm
+4. UC-MD-02 quản lý mã hàng ở trường hệ thống/khai báo sản phẩm/quản lý mã tạm check lại
+

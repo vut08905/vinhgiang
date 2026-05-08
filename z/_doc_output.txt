@@ -1,0 +1,953 @@
+[P0] Heading 1: BẢN MÔ TẢ NGHIỆP VỤ CHÍNH THỨC
+[P1] Heading 2: Mini App Quản lý Nhập – Luân chuyển – Tồn kho theo Pallet, Vị trí và Hạn sử dụng
+[P2] Heading 2: I. Mục tiêu của mini app
+[P3] Normal: Mini app được xây dựng để quản lý vận hành kho ở mứcsố lượng hàng hóa, pallet, vị trí lưu trữ, hạn sử dụng và luồng di chuyển hàng trong kho.
+[P4] Normal: Hệ thống tập trung trả lời các câu hỏi:
+[P5] Normal: Hàng nào đã nhập về kho?
+[P6] Normal: Số lượng thực nhập có khớp với phiếu yêu cầu nhập không?
+[P7] Normal: Hàng đang nằm trên pallet nào?
+[P8] Normal: Pallet đó đang ở vị trí nào trong kho?
+[P9] Normal: Trên pallet có những mã hàng nào, số lượng bao nhiêu, lô/date nào?
+[P10] Normal: Khi cần lấy hàng, hàng đang nằm ở vị trí nào?
+[P11] Normal: Hàng nào có date cận nhất để ưu tiên lấy trước?
+[P12] Normal: Hàng đã được chuyển sang khu vực chờ xuất bao nhiêu?
+[P13] Normal: Tốc độ luân chuyển hàng nhanh hay chậm?
+[P14] Normal: Cần kiểm kê theo vị trí hay theo mã hàng như thế nào?
+[P15] Normal: Mini app này không thay thế toàn bộ hệ thống kế toán/ERP, mà đóng vai trò là hệ thống quản lý kho vận hành, phục vụ các nghiệp vụ:
+[P16] Normal: Nhập hàng từ nhà cung cấp.
+[P17] Normal: Nhập hàng trả lại.
+[P18] Normal: Nhập hàng đột xuất chưa có phiếu.
+[P19] Normal: Quản lý pallet.
+[P20] Normal: Quản lý tồn kho theo vị trí.
+[P21] Normal: Quản lý tồn kho theo mã hàng, lô, hạn sử dụng.
+[P22] Normal: Luân chuyển hàng trong kho.
+[P23] Normal: Chuyển hàng sang khu vực chờ xuất.
+[P24] Normal: Trả hàng từ khu vực chờ xuất về vị trí chứa.
+[P25] Normal: Kiểm kê theo vị trí.
+[P26] Normal: Kiểm kê theo mã hàng.
+[P27] Normal: Tính dữ liệu xuất kho tương đối phục vụ quản trị.
+[P28] Heading 2: II. Nguyên tắc nghiệp vụ cốt lõi
+[P29] Heading 2: 1. Quản lý theo cấu trúc: Pallet → Dòng hàng → Lô/Date → Vị trí
+[P30] Normal: Hệ thống không giả định rằng một pallet chỉ có một mã hàng.
+[P31] Normal: Một pallet có thể chứa:
+[P32] Normal: Một hoặc nhiều mã hàng.
+[P33] Normal: Một mã hàng có thể có nhiều lô hàng.
+[P34] Normal: Mỗi lô hàng có thể có một hạn sử dụng/date riêng.
+[P35] Normal: Cấu trúc quản lý chuẩn:
+[P36] Normal: Pallet
+[P37] Normal: → Dòng hàng trên pallet
+[P38] Normal: → Lô hàng / Hạn sử dụng
+[P39] Normal: → Vị trí lưu trữ
+[P40] Normal: Ví dụ:
+[P41] Heading 2: 2. Kế toán khai báo sản phẩm chuẩn
+[P42] Normal: Về nguyên tắc, sản phẩm phải được bộ phận kế toán hoặc bộ phận dữ liệu khai báo trước.
+[P43] Normal: Thông tin sản phẩm gồm:
+[P44] Heading 2: 3. Cho phép nhập đột xuất khi hàng chưa có phiếu
+[P45] Normal: Trong trường hợp hàng về đột xuất chưa có phiếu yêu cầu nhập, thủ kho được phép dùng phân hệNhập đột xuất / Nhận hàng tạm.
+[P46] Normal: Áp dụng khi:
+[P47] Normal: Hàng về trước khi kế toán lập phiếu.
+[P48] Normal: Nhà cung cấp giao đột xuất.
+[P49] Normal: Hàng trả lại chưa có chứng từ đầy đủ.
+[P50] Normal: Hàng mới chưa từng nhập vào hệ thống.
+[P51] Normal: Cần ghi nhận hàng thực tế trước để tránh thất lạc.
+[P52] Normal: Hàng nhập theo luồng này sẽ có trạng thái:
+[P53] Normal: Tồn tạm - Chờ kế toán xử lý
+[P54] Normal: Sau đó kế toán kho sẽ chuẩn hóa mã hàng, bổ sung chứng từ và chuyển phiếu nhập tạm thành phiếu nhập hoàn thành.
+[P55] Heading 2: 4. Thủ kho chịu trách nhiệm mã hàng, số lượng, lô/date trên pallet
+[P56] Normal: Khi hàng được xếp lên pallet, thủ kho là người kiểm tra thực tế và cập nhật:
+[P57] Normal: Mã hàng.
+[P58] Normal: Tên hàng.
+[P59] Normal: Số lượng.
+[P60] Normal: Lô hàng.
+[P61] Normal: Hạn sử dụng/date.
+[P62] Normal: Phiếu nhập liên quan.
+[P63] Normal: Tình trạng hàng nếu có bất thường.
+[P64] Normal: Sau khi thủ kho xác nhận pallet, các thông tin này được khóa đối với bộ phận xe nâng.
+[P65] Heading 2: 5. Xe nâng chịu trách nhiệm cập nhật vị trí thực tế
+[P66] Normal: Xe nâng là bộ phận thực hiện di chuyển hàng.
+[P67] Normal: Xe nâng được phép cập nhật:
+[P68] Normal: Vị trí nguồn.
+[P69] Normal: Vị trí đích.
+[P70] Normal: Khu vực chờ nhập.
+[P71] Normal: Khu vực chờ xuất.
+[P72] Normal: Trạng thái vị trí sau khi di chuyển.
+[P73] Normal: Xác nhận hoàn thành thao tác.
+[P74] Normal: Xe nâng không được tự ý sửa:
+[P75] Normal: Mã hàng.
+[P76] Normal: Tên hàng.
+[P77] Normal: Số lượng.
+[P78] Normal: Lô hàng.
+[P79] Normal: Hạn sử dụng/date.
+[P80] Normal: Ngoại lệ duy nhất: khi chuyển hàng từkhu vực chờ xuất về vị trí chứa, người được phân quyền có thể cập nhật lại mã hàng, số lượng, lô/date thực tế còn lại trước khi đưa hàng về vị trí chứa.
+[P81] Heading 2: 6. Chuyển từ vị trí chứa sang khu vực chờ xuất được xem là xuất kho tương đối
+[P82] Normal: Khi hàng được chuyển từ:
+[P83] Normal: Vị trí chứa → Khu vực chờ xuất
+[P84] Normal: Hệ thống ghi nhận đây là:
+[P85] Normal: Xuất kho tương đối
+[P86] Normal: Số liệu này không nhất thiết là số liệu kế toán chính thức, nhưng dùng để phục vụ quản trị:
+[P87] Normal: Bình quân xuất hàng trong kỳ.
+[P88] Normal: Tốc độ luân chuyển hàng.
+[P89] Normal: Tỷ lệ xuất trên tồn kho.
+[P90] Normal: Số ngày tồn kho dự kiến.
+[P91] Normal: Gợi ý nhập hàng.
+[P92] Normal: Đánh giá hàng quay vòng nhanh/chậm.
+[P93] Heading 2: III. Các vai trò trong hệ thống
+[P94] Heading 2: 1. Kế toán kho
+[P95] Normal: Kế toán kho phụ trách:
+[P96] Normal: Khai báo sản phẩm chuẩn.
+[P97] Normal: Lập phiếu yêu cầu nhập.
+[P98] Normal: Theo dõi phiếu nhập.
+[P99] Normal: Đối chiếu số lượng yêu cầu nhập và số thực nhập.
+[P100] Normal: Xử lý phiếu nhập tạm.
+[P101] Normal: Chuẩn hóa mã hàng tạm.
+[P102] Normal: Chốt phiếu nhập.
+[P103] Normal: Theo dõi báo cáo tồn kho, nhập hàng, xuất kho tương đối.
+[P104] Heading 2: 2. Thủ kho
+[P105] Normal: Thủ kho phụ trách:
+[P106] Normal: Tiếp nhận phiếu yêu cầu nhập.
+[P107] Normal: Chuẩn bị khu vực nhận hàng.
+[P108] Normal: Kiểm hàng thực tế sau khi hàng được bốc xuống pallet.
+[P109] Normal: Tạo pallet trên app.
+[P110] Normal: Cập nhật mã hàng, số lượng, lô/date trên pallet.
+[P111] Normal: Xác nhận pallet.
+[P112] Normal: Tạo phiếu nhập tạm trong trường hợp hàng về đột xuất.
+[P113] Normal: Tạo nhanh mã hàng tạm nếu hàng chưa có trong hệ thống.
+[P114] Normal: Theo dõi pallet chờ nhập vị trí.
+[P115] Normal: Theo dõi tồn kho theo vị trí.
+[P116] Normal: Tạo hoặc theo dõi yêu cầu luân chuyển nếu cần.
+[P117] Heading 2: 3. Bộ phận xe nâng
+[P118] Normal: Xe nâng phụ trách:
+[P119] Normal: Xem danh sách pallet chờ đưa vào vị trí.
+[P120] Normal: Nhấc pallet từ khu chờ nhập vào vị trí chứa.
+[P121] Normal: Cập nhật vị trí chứa thực tế.
+[P122] Normal: Chuyển pallet/hàng từ vị trí chứa này sang vị trí chứa khác.
+[P123] Normal: Chuyển hàng từ vị trí chứa sang khu vực chờ xuất.
+[P124] Normal: Chuyển hàng từ khu vực chờ xuất về vị trí chứa theo phân quyền.
+[P125] Normal: Ghi nhận vị trí đã trống, còn hàng hoặc cần kiểm tra lại.
+[P126] Heading 2: 4. Người kiểm kê
+[P127] Normal: Người kiểm kê phụ trách:
+[P128] Normal: Kiểm kê theo vị trí.
+[P129] Normal: Kiểm kê theo mã hàng.
+[P130] Normal: Ghi nhận số lượng thực tế.
+[P131] Normal: Ghi nhận lô/date thực tế.
+[P132] Normal: Ghi nhận chênh lệch.
+[P133] Normal: Gửi kết quả kiểm kê.
+[P134] Heading 2: 5. Người quản lý
+[P135] Normal: Người quản lý phụ trách:
+[P136] Normal: Xem tổng quan tồn kho.
+[P137] Normal: Theo dõi hàng theo vị trí.
+[P138] Normal: Theo dõi hàng theo hạn sử dụng.
+[P139] Normal: Xem hàng ở khu vực chờ xuất.
+[P140] Normal: Xem phiếu nhập chưa khớp.
+[P141] Normal: Xem tồn tạm, sản phẩm tạm.
+[P142] Normal: Xem lịch sử thao tác.
+[P143] Normal: Theo dõi tốc độ luân chuyển.
+[P144] Normal: Theo dõi gợi ý nhập hàng.
+[P145] Normal: Xử lý các trường hợp chênh lệch hoặc bất thường.
+[P146] Heading 2: IV. Quy tắc tạo mã pallet
+[P147] Heading 2: 1. Mã pallet do hệ thống tự sinh
+[P148] Normal: Mã pallet không được nhập tay tự do. Mã pallet do hệ thống tự sinh khi thủ kho bấmTạo pallet.
+[P149] Normal: Cấu trúc mã pallet:
+[P150] Normal: PLYYMMDD.STT
+[P151] Normal: Trong đó:
+[P152] Normal: Ví dụ:
+[P153] Normal: PL260429.011
+[P154] Normal: Ý nghĩa:
+[P155] Normal: Khuyến nghị dùng số thứ tự 3 chữ số:
+[P156] Normal: PL260429.001
+[P157] Normal: PL260429.002
+[P158] Normal: PL260429.003
+[P159] Normal: PL260429.011
+[P160] Heading 2: 2. Quy tắc tăng số thứ tự
+[P161] Normal: Mỗi ngày, số thứ tự pallet bắt đầu lại từ 001.
+[P162] Normal: Ví dụ ngày 29/04/2026:
+[P163] Normal: PL260429.001
+[P164] Normal: PL260429.002
+[P165] Normal: PL260429.003
+[P166] Normal: Ngày 30/04/2026:
+[P167] Normal: PL260430.001
+[P168] Normal: PL260430.002
+[P169] Normal: PL260430.003
+[P170] Heading 2: 3. Quy tắc chống trùng mã pallet
+[P171] Normal: Khi thủ kho bấm tạo pallet, hệ thống phải:
+[P172] Normal: Tìm số thứ tự lớn nhất trong ngày hiện tại
+[P173] Normal: → Cộng thêm 1
+[P174] Normal: → Sinh mã pallet mới
+[P175] Normal: → Khóa mã pallet tại thời điểm tạo
+[P176] Normal: Nếu nhiều thủ kho cùng tạo pallet gần như đồng thời, hệ thống phải đảm bảo không sinh trùng mã.
+[P177] Heading 2: V. Luồng nghiệp vụ nhập hàng có phiếu
+[P178] Heading 2: Bước 1: Kế toán lập phiếu yêu cầu nhập
+[P179] Normal: Kế toán kho lập phiếu yêu cầu nhập hàng trên hệ thống.
+[P180] Normal: Phiếu gồm:
+[P181] Normal: Trạng thái phiếu:
+[P182] Normal: Chờ thủ kho tiếp nhận
+[P183] Heading 2: Bước 2: Thủ kho tiếp nhận phiếu
+[P184] Normal: Thủ kho mở app và tiếp nhận phiếu.
+[P185] Normal: Thủ kho chuẩn bị:
+[P186] Normal: Khu vực dỡ hàng.
+[P187] Normal: Pallet trống.
+[P188] Normal: Nhân sự bốc xếp.
+[P189] Normal: Xe nâng.
+[P190] Normal: Thiết bị quét mã hoặc điện thoại.
+[P191] Normal: Kế hoạch đưa hàng vào vị trí.
+[P192] Normal: Trạng thái phiếu:
+[P193] Normal: Thủ kho đã tiếp nhận - Đang chuẩn bị nhập
+[P194] Heading 2: Bước 3: Hàng được bốc từ xe xuống pallet
+[P195] Normal: Khi xe nhà cung cấp đến, đội bốc xếp xếp hàng từ xe xuống pallet.
+[P196] Normal: Ở thời điểm này, pallet thực tế đã có hàng nhưng chưa chính thức được ghi nhận trên app.
+[P197] Normal: Trạng thái thực tế:
+[P198] Normal: Pallet đã có hàng - Chưa kích hoạt trên app
+[P199] Heading 2: Bước 4: Thủ kho kiểm tra thực tế và tạo pallet
+[P200] Normal: Sau khi bốc xếp xếp đủ hàng lên pallet, thủ kho ra kiểm thực tế.
+[P201] Normal: Thủ kho bấm:
+[P202] Normal: Tạo pallet
+[P203] Normal: Hệ thống tự sinh mã pallet.
+[P204] Normal: Ví dụ:
+[P205] Normal: PL260429.011
+[P206] Normal: Pallet chuyển sang trạng thái:
+[P207] Normal: Đang kiểm đếm
+[P208] Heading 2: Bước 5: Thủ kho cập nhật chi tiết hàng trên pallet
+[P209] Normal: Thủ kho cập nhật từng dòng hàng trên pallet.
+[P210] Normal: Có thể nhận dạng mã hàng bằng:
+[P211] Normal: Quét mã vạch.
+[P212] Normal: Quét QR.
+[P213] Normal: Chụp ảnh mã sản phẩm in trên vỏ thùng.
+[P214] Normal: Tìm mã hàng trong danh mục.
+[P215] Normal: Nhập tay dự phòng.
+[P216] Normal: Với mỗi dòng hàng, cần ghi:
+[P217] Normal: Nếu một mã hàng có nhiều date, phải tách thành nhiều dòng.
+[P218] Normal: Ví dụ:
+[P219] Normal: Không gộp hai date vào một dòng.
+[P220] Heading 2: Bước 6: App đối chiếu với phiếu yêu cầu nhập
+[P221] Normal: Sau khi thủ kho cập nhật pallet, app cộng tổng theo mã hàng và đối chiếu với phiếu nhập.
+[P222] Normal: Hệ thống kiểm:
+[P223] Normal: Kết quả có thể là:
+[P224] Heading 2: Bước 7: Thủ kho xác nhận pallet
+[P225] Normal: Sau khi kiểm đếm xong, thủ kho bấm:
+[P226] Normal: Xác nhận pallet
+[P227] Normal: Khi xác nhận, các thông tin sau bị khóa đối với xe nâng:
+[P228] Normal: Mã hàng
+[P229] Normal: Tên hàng
+[P230] Normal: Số lượng
+[P231] Normal: Lô hàng
+[P232] Normal: Date
+[P233] Normal: Phiếu nhập liên quan
+[P234] Normal: Trạng thái pallet:
+[P235] Normal: Đã xác nhận - Chờ xe nâng đưa vào vị trí
+[P236] Heading 2: Bước 8: Pallet được đẩy sang phân hệ xe nâng
+[P237] Normal: Sau khi thủ kho xác nhận, pallet tự động hiển thị trong phân hệ xe nâng.
+[P238] Normal: Danh sách hiển thị:
+[P239] Normal: Xe nâng được xem chi tiết pallet nhưng không được sửa thông tin hàng hóa.
+[P240] Heading 2: Bước 9: Xe nâng đưa pallet vào vị trí chứa
+[P241] Normal: Xe nâng thực hiện:
+[P242] Normal: Chọn pallet trên app.
+[P243] Normal: Nhấc pallet thực tế.
+[P244] Normal: Đưa đến vị trí trống trong kho.
+[P245] Normal: Quét hoặc chọn mã vị trí.
+[P246] Normal: Xác nhận hoàn thành.
+[P247] Normal: Ví dụ:
+[P248] Normal: Pallet: PL260429.011
+[P249] Normal: Vị trí đích: A-03-02
+[P250] Normal: App cập nhật:
+[P251] Normal: PL260429.011 từ Khu chờ nhập → A-03-02
+[P252] Normal: Toàn bộ dòng hàng trên pallet được ghi nhận tại vị trí A-03-02.
+[P253] Heading 2: Bước 10: Kế toán kho chốt phiếu nhập
+[P254] Normal: Kế toán kho kiểm tra:
+[P255] Normal: Số lượng theo phiếu yêu cầu nhập.
+[P256] Normal: Số lượng thực nhập.
+[P257] Normal: Số lượng đã đưa vào vị trí.
+[P258] Normal: Các mã hàng có chênh lệch.
+[P259] Normal: Các mã hàng tạm.
+[P260] Normal: Các pallet còn chờ đưa vào vị trí.
+[P261] Normal: Các lô/date đã đủ thông tin chưa.
+[P262] Normal: Điều kiện chốt:
+[P263] Normal: Tổng số lượng thực nhập = Tổng số lượng đã phân bổ vào vị trí + số lượng chờ xử lý nếu có
+[P264] Normal: Nếu hợp lệ:
+[P265] Normal: Đã chốt nhập kho
+[P266] Normal: Nếu còn vấn đề:
+[P267] Normal: Chưa khớp số - Cần xử lý
+[P268] Heading 2: VI. Luồng nhập đột xuất chưa có phiếu
+[P269] Heading 2: Bước 1: Thủ kho tạo phiếu nhập tạm
+[P270] Normal: Khi hàng về đột xuất chưa có phiếu, thủ kho vào phân hệ:
+[P271] Normal: Nhập đột xuất / Nhận hàng tạm
+[P272] Normal: Tạo phiếu:
+[P273] Normal: Phiếu nhập tạm
+[P274] Normal: Trạng thái:
+[P275] Normal: Phiếu nhập tạm - Chờ kế toán xử lý
+[P276] Heading 2: Bước 2: Thủ kho khai báo nguồn hàng
+[P277] Normal: Thông tin tối thiểu:
+[P278] Heading 2: Bước 3: Thủ kho tạo pallet tạm
+[P279] Normal: Thủ kho bấm tạo pallet, hệ thống vẫn tự sinh mã pallet theo quy tắc:
+[P280] Normal: PLYYMMDD.STT
+[P281] Normal: Sau đó thủ kho kiểm đếm và cập nhật chi tiết hàng trên pallet.
+[P282] Normal: Nếu hàng đã có mã chuẩn:
+[P283] Normal: Chọn mã hàng trong danh mục.
+[P284] Normal: Nhập số lượng.
+[P285] Normal: Nhập lô/date nếu có.
+[P286] Normal: Nếu hàng chưa từng có trong hệ thống:
+[P287] Normal: Thủ kho được tạo nhanh:
+[P288] Normal: Trạng thái sản phẩm:
+[P289] Normal: Mã hàng tạm - Chờ kế toán chuẩn hóa
+[P290] Heading 2: Bước 4: Xe nâng đưa pallet tạm vào vị trí
+[P291] Normal: Sau khi thủ kho xác nhận pallet tạm, pallet được đẩy sang phân hệ xe nâng.
+[P292] Normal: Xe nâng đưa pallet vào vị trí chứa như luồng chuẩn.
+[P293] Normal: App ghi nhận:
+[P294] Normal: Tồn tạm - Chờ kế toán xử lý
+[P295] Heading 2: Bước 5: Kế toán kho xử lý phiếu nhập tạm
+[P296] Normal: Kế toán kho vào danh sách:
+[P297] Normal: Phiếu nhập tạm chờ xử lý
+[P298] Normal: Kế toán thực hiện:
+[P299] Normal: Kiểm tra nguồn hàng.
+[P300] Normal: Chuẩn hóa mã hàng tạm.
+[P301] Normal: Cập nhật tên hàng đầy đủ.
+[P302] Normal: Cập nhật đơn vị tính chuẩn.
+[P303] Normal: Cập nhật nhóm hàng.
+[P304] Normal: Cập nhật quy cách.
+[P305] Normal: Cập nhật mã vạch/mã nhận dạng.
+[P306] Normal: Liên kết hoặc tạo phiếu nhập chính thức.
+[P307] Normal: Đối chiếu chứng từ.
+[P308] Normal: Chốt phiếu.
+[P309] Normal: Sau khi hoàn tất:
+[P310] Normal: Phiếu nhập tạm → Phiếu nhập hoàn thành
+[P311] Normal: Tồn tạm chuyển thành:
+[P312] Normal: Tồn chính thức
+[P313] Heading 2: VII. Luồng luân chuyển hàng trong kho
+[P314] Normal: Xe nâng có thể thực hiện luân chuyển mà không nhất thiết cần phiếu xuất.
+[P315] Normal: Bản chất là:
+[P316] Normal: Chuyển hàng từ vị trí này sang vị trí khác
+[P317] Normal: Có 3 nhóm luân chuyển chính:
+[P318] Normal: Vị trí chứa → Vị trí chứa.
+[P319] Normal: Vị trí chứa → Khu vực chờ xuất.
+[P320] Normal: Khu vực chờ xuất → Vị trí chứa.
+[P321] Heading 2: 1. Luân chuyển từ vị trí chứa A sang vị trí chứa B
+[P322] Heading 3: Mục đích
+[P323] Normal: Sắp xếp lại kho.
+[P324] Normal: Gom hàng.
+[P325] Normal: Giải phóng vị trí.
+[P326] Normal: Chuyển sang vị trí thuận tiện hơn.
+[P327] Normal: Tối ưu không gian kho.
+[P328] Heading 3: Nguyên tắc
+[P329] Normal: Không được thay đổi:
+[P330] Normal: Mã hàng
+[P331] Normal: Số lượng
+[P332] Normal: Lô hàng
+[P333] Normal: Date
+[P334] Normal: Chỉ cập nhật:
+[P335] Normal: Vị trí nguồn
+[P336] Normal: Vị trí đích
+[P337] Normal: Trạng thái vị trí
+[P338] Normal: Ghi chú nếu có
+[P339] Heading 3: Luồng thao tác
+[P340] Normal: Xe nâng chọn pallet/hàng tại vị trí A
+[P341] Normal: → App hiển thị chi tiết pallet nhưng khóa mã hàng, số lượng, lô, date
+[P342] Normal: → Xe nâng chuyển sang vị trí B
+[P343] Normal: → Xe nâng cập nhật vị trí B
+[P344] Normal: → App giảm tồn ở A
+[P345] Normal: → App tăng tồn ở B
+[P346] Normal: → Tổng tồn không đổi
+[P347] Heading 2: 2. Luân chuyển từ vị trí chứa sang khu vực chờ xuất
+[P348] Heading 3: Mục đích
+[P349] Normal: Lấy hàng ra để chuẩn bị xuất.
+[P350] Normal: Tập kết hàng phục vụ giao hàng/bán hàng.
+[P351] Normal: Tạo dữ liệu xuất kho tương đối.
+[P352] Normal: Theo dõi tốc độ luân chuyển hàng.
+[P353] Heading 3: Nguyên tắc
+[P354] Normal: Khi xe nâng chuyển hàng từ vị trí chứa sang khu vực chờ xuất, hệ thống ghi nhận:
+[P355] Normal: Xuất kho tương đối
+[P356] Normal: Thông tin mã hàng, lô/date được lấy từ dữ liệu tại vị trí chứa.
+[P357] Normal: Không được tự ý sửa:
+[P358] Normal: Mã hàng
+[P359] Normal: Lô hàng
+[P360] Normal: Date
+[P361] Normal: Với số lượng, có 2 trường hợp:
+[P362] Heading 3: Trường hợp A: Rút nguyên pallet
+[P363] Normal: Xe nâng rút cả pallet khỏi vị trí chứa.
+[P364] Normal: Số lượng chuyển = toàn bộ số lượng đang có trên pallet.
+[P365] Heading 3: Trường hợp B: Rút một phần
+[P366] Normal: Nếu thực tế cần rút một phần, hệ thống phải cho phép ghi nhận số lượng rút, nhưng phải kiểm soát:
+[P367] Normal: Số lượng rút ≤ Số lượng đang có tại vị trí
+[P368] Normal: Khuyến nghị: với thao tác rút một phần, nên có xác nhận của thủ kho hoặc người có quyền để tránh sai số.
+[P369] Heading 3: Luồng thao tác
+[P370] Normal: Xe nâng chọn mã hàng/pallet/vị trí cần rút
+[P371] Normal: → App hiển thị các vị trí đang chứa hàng
+[P372] Normal: → App ưu tiên vị trí có date cận nhất trước
+[P373] Normal: → Xe nâng rút hàng khỏi vị trí chứa
+[P374] Normal: → Xe nâng chuyển sang khu vực chờ xuất
+[P375] Normal: → App giảm tồn tại vị trí chứa
+[P376] Normal: → App tăng tồn tại khu vực chờ xuất
+[P377] Normal: → App ghi nhận số lượng này là xuất kho tương đối
+[P378] Heading 2: 3. Luân chuyển từ khu vực chờ xuất về vị trí chứa
+[P379] Heading 3: Khi nào dùng?
+[P380] Normal: Dùng khi:
+[P381] Normal: Hàng đưa ra khu chờ xuất nhưng không xuất hết.
+[P382] Normal: Xe nâng rút cả pallet ra nhưng thực tế chỉ lấy một phần.
+[P383] Normal: Phần còn lại cần trả về kho chứa.
+[P384] Normal: Hàng xuất bị hủy hoặc hoãn.
+[P385] Normal: Hàng ở khu chờ xuất cần kiểm lại và đưa về vị trí chứa.
+[P386] Heading 3: Nguyên tắc đặc biệt
+[P387] Normal: Đây là luồng duy nhất cho phép người được phân quyền cập nhật lại:
+[P388] Normal: Mã hàng
+[P389] Normal: Số lượng
+[P390] Normal: Lô hàng
+[P391] Normal: Date
+[P392] Normal: Vị trí chứa mới
+[P393] Normal: Lý do: khu vực chờ xuất không được quản lý realtime tuyệt đối. Tại đây có thể phát sinh:
+[P394] Normal: Tách hàng.
+[P395] Normal: Lấy một phần.
+[P396] Normal: Gộp hàng.
+[P397] Normal: Đổi pallet.
+[P398] Normal: Một phần đã xuất đi.
+[P399] Normal: Một phần cần trả lại.
+[P400] Normal: Cần kiểm lại số thực tế còn lại.
+[P401] Heading 3: Luồng thao tác
+[P402] Normal: Người được phân quyền chọn hàng tại khu vực chờ xuất
+[P403] Normal: → Kiểm lại mã hàng, số lượng, lô, date thực tế còn lại
+[P404] Normal: → Cập nhật thông tin thực tế trả về
+[P405] Normal: → Chọn vị trí chứa mới
+[P406] Normal: → Chuyển hàng về vị trí chứa
+[P407] Normal: → App giảm tồn ở khu vực chờ xuất
+[P408] Normal: → App tăng tồn ở vị trí chứa
+[P409] Normal: → Ghi nhận lịch sử trả về từ chờ xuất
+[P410] Heading 3: Ví dụ
+[P411] Normal: Ban đầu tại vị trí A-01:
+[P412] Normal: Xe nâng rút toàn bộ sang khu chờ xuất:
+[P413] Normal: Thực tế chỉ xuất 70, còn 30 trả về vị trí B-03.
+[P414] Normal: Khi trả về:
+[P415] Normal: Hệ thống ghi nhận:
+[P416] Normal: Khu chờ xuất giảm 30.
+[P417] Normal: Vị trí B-03 tăng 30.
+[P418] Normal: Lịch sử ghi nhận hàng trả về từ khu chờ xuất.
+[P419] Normal: Số 70 còn lại được tính trong dữ liệu xuất kho tương đối, tùy báo cáo.
+[P420] Heading 2: VIII. Nguyên tắc lấy hàng theo hạn sử dụng
+[P421] Normal: Khi cần rút hàng từ vị trí chứa sang khu vực chờ xuất, app phải hỗ trợ tìm vị trí chứa hàng theo mã hàng và date.
+[P422] Normal: Nguyên tắc sắp xếp:
+[P423] Normal: Date cận nhất hiển thị trước
+[P424] Normal: Đây là nguyên tắc FEFO: hàng hết hạn trước thì ưu tiên lấy trước.
+[P425] Normal: Ví dụ:
+[P426] Heading 1: IX. Xuất kho tương đối và báo cáo quản trị
+[P427] Heading 2: 1. Định nghĩa xuất kho tương đối
+[P428] Normal: Xuất kho tương đối là số lượng hàng được chuyển từ:
+[P429] Normal: Vị trí chứa → Khu vực chờ xuất
+[P430] Normal: Số liệu này phản ánh hàng đã rời khỏi khu vực lưu trữ chính để phục vụ bán hàng/giao hàng.
+[P431] Normal: Nó không nhất thiết là xuất kho kế toán chính thức.
+[P432] Heading 2: 2. Mục đích sử dụng
+[P433] Normal: Dữ liệu xuất kho tương đối dùng để:
+[P434] Normal: Tính bình quân xuất hàng trong kỳ.
+[P435] Normal: Tính tốc độ luân chuyển hàng.
+[P436] Normal: Tính số ngày tồn kho.
+[P437] Normal: Tính tỷ lệ xuất trên tồn.
+[P438] Normal: Gợi ý số lượng cần nhập.
+[P439] Normal: Cảnh báo hàng bán nhanh.
+[P440] Normal: Cảnh báo hàng quay vòng chậm.
+[P441] Normal: Hỗ trợ lên kế hoạch nhập hàng.
+[P442] Heading 2: 3. Công thức quản trị
+[P443] Heading 3: Bình quân xuất kho tương đối trong kỳ
+[P444] Normal: Bình quân xuất/ngày = Tổng số lượng chuyển từ vị trí chứa sang khu chờ xuất trong kỳ / Số ngày trong kỳ
+[P445] Normal: Ví dụ:
+[P446] Normal: Trong 30 ngày, SKU001 được chuyển sang khu chờ xuất 3.000 thùng
+[P447] Normal: Bình quân xuất/ngày = 3.000 / 30 = 100 thùng/ngày
+[P448] Heading 3: Số ngày tồn kho dự kiến
+[P449] Normal: Số ngày tồn kho = Tồn kho hiện tại / Bình quân xuất/ngày
+[P450] Normal: Ví dụ:
+[P451] Normal: Tồn hiện tại: 1.000 thùng
+[P452] Normal: Bình quân xuất/ngày: 100 thùng
+[P453] Normal: Số ngày tồn kho = 10 ngày
+[P454] Heading 3: Tỷ lệ xuất trên tồn hiện tại
+[P455] Normal: Tỷ lệ xuất/tồn = Số lượng xuất kho tương đối trong kỳ / Tồn kho hiện tại
+[P456] Normal: Ví dụ:
+[P457] Normal: Xuất tương đối trong kỳ: 3.000 thùng
+[P458] Normal: Tồn hiện tại: 1.000 thùng
+[P459] Normal: Tỷ lệ xuất/tồn = 3 lần/kỳ
+[P460] Heading 3: Gợi ý nhập hàng
+[P461] Normal: Nhu cầu dự kiến = Bình quân xuất/ngày × Số ngày muốn dự trữ
+[P462] Normal: Số lượng gợi ý nhập = Nhu cầu dự kiến - Tồn hiện tại
+[P463] Normal: Ví dụ:
+[P464] Normal: Bình quân xuất/ngày: 100 thùng
+[P465] Normal: Số ngày muốn dự trữ: 15 ngày
+[P466] Normal: Nhu cầu dự kiến = 1.500 thùng
+[P467] Normal: Tồn hiện tại = 1.000 thùng
+[P468] Normal: Gợi ý nhập = 500 thùng
+[P469] Heading 1: X. Luồng kiểm kê
+[P470] Normal: Mini app hỗ trợ 2 phương pháp kiểm kê:
+[P471] Normal: Kiểm kê theo vị trí.
+[P472] Normal: Kiểm kê theo mã hàng.
+[P473] Heading 2: 1. Kiểm kê theo vị trí
+[P474] Normal: Phù hợp cho:
+[P475] Normal: Tổng kiểm kê kho.
+[P476] Normal: Kiểm kê từng khu vực.
+[P477] Normal: Kiểm kê theo dãy/kệ/ô.
+[P478] Normal: Kiểm tra độ chính xác vị trí.
+[P479] Heading 3: Luồng kiểm kê
+[P480] Normal: Người kiểm chọn hoặc quét vị trí
+[P481] Normal: → App hiển thị pallet tại vị trí
+[P482] Normal: → App hiển thị các dòng hàng, lô, date trên pallet
+[P483] Normal: → Người kiểm kiểm thực tế
+[P484] Normal: → Ghi nhận số lượng thực tế
+[P485] Normal: → Ghi nhận lô/date thực tế nếu cần
+[P486] Normal: → App so sánh với số hệ thống
+[P487] Normal: → Ghi nhận chênh lệch nếu có
+[P488] Normal: Màn hình cần hiển thị dạng:
+[P489] Normal: Vị trí
+[P490] Normal: → Pallet
+[P491] Normal: → Mã hàng
+[P492] Normal: → Lô/date
+[P493] Normal: → Số lượng
+[P494] Normal: Ví dụ:
+[P495] Heading 2: 2. Kiểm kê theo mã hàng
+[P496] Normal: Phù hợp cho:
+[P497] Normal: Kiểm một mã hàng cụ thể.
+[P498] Normal: Kiểm một nhóm mã nghi ngờ lệch.
+[P499] Normal: Kiểm hàng cận date.
+[P500] Normal: Kiểm hàng bán nhanh.
+[P501] Normal: Kiểm hàng cần lên đơn nhập.
+[P502] Normal: Kiểm hàng có phát sinh sau nhập/xuất.
+[P503] Heading 3: Luồng kiểm kê
+[P504] Normal: Người kiểm chọn mã hàng
+[P505] Normal: → App hiển thị toàn bộ vị trí có mã hàng đó
+[P506] Normal: → App hiển thị pallet, lô, date tại từng vị trí
+[P507] Normal: → Người kiểm đi từng vị trí để kiểm
+[P508] Normal: → Ghi nhận số lượng thực tế theo từng vị trí/date
+[P509] Normal: → App tổng hợp tồn thực tế theo mã hàng
+[P510] Normal: → App so sánh với tồn hệ thống
+[P511] Normal: → Ghi nhận chênh lệch nếu có
+[P512] Normal: Ví dụ app hiển thị khi kiểm SKU001:
+[P513] Normal: Khi kiểm kê phải tính cả:
+[P514] Normal: Hàng tại vị trí chứa + Hàng tại khu vực chờ xuất
+[P515] Heading 2: XI. Trạng thái trong hệ thống
+[P516] Heading 2: 1. Trạng thái sản phẩm
+[P517] Normal: Đã chuẩn hóa
+[P518] Normal: Mã hàng tạm - Chờ kế toán hoàn thiện
+[P519] Normal: Tạm khóa
+[P520] Normal: Ngừng sử dụng
+[P521] Heading 2: 2. Trạng thái phiếu nhập chuẩn
+[P522] Normal: Mới tạo
+[P523] Normal: → Chờ thủ kho tiếp nhận
+[P524] Normal: → Đang chuẩn bị nhập
+[P525] Normal: → Đang kiểm đếm
+[P526] Normal: → Đã tạo pallet chờ nhập
+[P527] Normal: → Đang đưa vào vị trí
+[P528] Normal: → Chờ kế toán chốt số
+[P529] Normal: → Đã chốt nhập kho
+[P530] Normal: Trường hợp có vấn đề:
+[P531] Normal: Có chênh lệch cần xử lý
+[P532] Heading 2: 3. Trạng thái phiếu nhập tạm
+[P533] Normal: Phiếu nhập tạm mới tạo
+[P534] Normal: → Đang kiểm đếm tạm
+[P535] Normal: → Đã tạo pallet tạm
+[P536] Normal: → Đã đưa vào vị trí
+[P537] Normal: → Chờ kế toán xử lý
+[P538] Normal: → Đã liên kết phiếu nhập chính thức
+[P539] Normal: → Đã hoàn thành
+[P540] Heading 2: 4. Trạng thái pallet
+[P541] Normal: Chưa kích hoạt
+[P542] Normal: → Đang kiểm đếm
+[P543] Normal: → Đã xác nhận - Chờ xe nâng đưa vào vị trí
+[P544] Normal: → Đang được xe nâng xử lý
+[P545] Normal: → Đã đưa vào vị trí chứa
+[P546] Normal: → Đang ở khu vực chờ xuất
+[P547] Normal: → Trả về từ khu chờ xuất
+[P548] Normal: → Đang được luân chuyển
+[P549] Normal: → Cần kiểm tra lại
+[P550] Normal: → Đã đóng pallet
+[P551] Heading 2: 5. Trạng thái dòng hàng trên pallet
+[P552] Normal: Bình thường
+[P553] Normal: Hàng tạm
+[P554] Normal: Chờ xác minh mã hàng
+[P555] Normal: Chờ xác minh date
+[P556] Normal: Có chênh lệch
+[P557] Normal: Đã chuẩn hóa
+[P558] Heading 2: 6. Trạng thái vị trí
+[P559] Normal: Trống
+[P560] Normal: Đang chứa hàng
+[P561] Normal: Còn một phần
+[P562] Normal: Đầy
+[P563] Normal: Đang chờ kiểm kê
+[P564] Normal: Khóa sử dụng
+[P565] Normal: Cần kiểm tra lại
+[P566] Heading 2: XII. Phân quyền chức năng
+[P567] Normal: Nguyên tắc phân quyền quan trọng:
+[P568] Normal: Xe nâng chỉ được cập nhật vị trí. Không được sửa mã hàng, số lượng, lô/date, trừ trường hợp được phân quyền riêng khi trả hàng từ khu vực chờ xuất về vị trí chứa.
+[P569] Heading 2: XIII. Các màn hình chính của mini app
+[P570] Heading 2: 1. Màn hình khai báo sản phẩm
+[P571] Normal: Dành cho kế toán kho.
+[P572] Normal: Chức năng:
+[P573] Normal: Tạo sản phẩm chuẩn.
+[P574] Normal: Sửa sản phẩm.
+[P575] Normal: Gắn mã vạch/mã nhận dạng.
+[P576] Normal: Gắn quy cách.
+[P577] Normal: Gắn nhóm hàng.
+[P578] Normal: Xử lý mã hàng tạm.
+[P579] Normal: Chuyển mã hàng tạm thành mã hàng chuẩn.
+[P580] Heading 2: 2. Màn hình phiếu yêu cầu nhập
+[P581] Normal: Dành cho kế toán kho và thủ kho.
+[P582] Normal: Chức năng:
+[P583] Normal: Tạo phiếu yêu cầu nhập.
+[P584] Normal: Xem danh sách hàng cần nhập.
+[P585] Normal: Theo dõi trạng thái nhập.
+[P586] Normal: Xem số lượng thực nhập.
+[P587] Normal: Xem chênh lệch.
+[P588] Normal: Chốt phiếu nhập.
+[P589] Heading 2: 3. Màn hình nhập đột xuất
+[P590] Normal: Dành cho thủ kho.
+[P591] Normal: Chức năng:
+[P592] Normal: Tạo phiếu nhập tạm.
+[P593] Normal: Khai báo nguồn hàng.
+[P594] Normal: Chụp ảnh chứng từ.
+[P595] Normal: Tạo pallet tạm.
+[P596] Normal: Tạo mã hàng tạm.
+[P597] Normal: Gửi kế toán xử lý sau.
+[P598] Heading 2: 4. Màn hình tạo pallet
+[P599] Normal: Dành cho thủ kho.
+[P600] Normal: Chức năng:
+[P601] Normal: Bấm tạo pallet.
+[P602] Normal: Hệ thống tự sinh mã pallet.
+[P603] Normal: Thêm nhiều dòng hàng.
+[P604] Normal: Ghi mã hàng, số lượng, lô/date.
+[P605] Normal: Nhận dạng mã hàng bằng quét mã hoặc chụp ảnh.
+[P606] Normal: Xác nhận pallet.
+[P607] Normal: Đẩy pallet sang phân hệ xe nâng.
+[P608] Heading 2: 5. Màn hình chi tiết pallet
+[P609] Normal: Hiển thị:
+[P610] Heading 2: 6. Màn hình xe nâng
+[P611] Normal: Dành cho bộ phận xe nâng.
+[P612] Normal: Chức năng:
+[P613] Normal: Xem pallet chờ đưa vào vị trí.
+[P614] Normal: Xem chi tiết pallet.
+[P615] Normal: Chọn pallet cần xử lý.
+[P616] Normal: Chọn/quét vị trí đích.
+[P617] Normal: Xác nhận đã đưa vào vị trí.
+[P618] Normal: Luân chuyển vị trí chứa sang vị trí chứa.
+[P619] Normal: Chuyển hàng sang khu chờ xuất.
+[P620] Normal: Trả hàng từ khu chờ xuất về vị trí chứa theo quyền.
+[P621] Heading 2: 7. Màn hình luân chuyển hàng
+[P622] Normal: Cho phép chọn loại luân chuyển:
+[P623] Normal: 1. Vị trí chứa → Vị trí chứa
+[P624] Normal: 2. Vị trí chứa → Khu vực chờ xuất
+[P625] Normal: 3. Khu vực chờ xuất → Vị trí chứa
+[P626] Normal: 4. Khu vực chờ nhập → Vị trí chứa
+[P627] Normal: Tùy loại luân chuyển, app sẽ khóa hoặc mở các trường mã hàng, số lượng, lô/date.
+[P628] Heading 2: 8. Màn hình kiểm kê theo vị trí
+[P629] Normal: Chức năng:
+[P630] Normal: Chọn/quét vị trí.
+[P631] Normal: Hiển thị pallet tại vị trí.
+[P632] Normal: Hiển thị dòng hàng, lô/date.
+[P633] Normal: Nhập số lượng thực tế.
+[P634] Normal: Ghi nhận chênh lệch.
+[P635] Normal: Gửi kết quả kiểm kê.
+[P636] Heading 2: 9. Màn hình kiểm kê theo mã hàng
+[P637] Normal: Chức năng:
+[P638] Normal: Chọn mã hàng.
+[P639] Normal: Hiển thị tất cả vị trí có mã hàng đó.
+[P640] Normal: Hiển thị pallet, lô/date ở từng vị trí.
+[P641] Normal: Đánh dấu vị trí đã kiểm/chưa kiểm.
+[P642] Normal: Tổng hợp số lượng thực tế.
+[P643] Normal: So sánh với tồn hệ thống.
+[P644] Heading 2: 10. Màn hình báo cáo
+[P645] Normal: Các báo cáo cần có:
+[P646] Normal: Báo cáo tồn theo mã hàng.
+[P647] Normal: Báo cáo tồn theo vị trí.
+[P648] Normal: Báo cáo tồn theo pallet.
+[P649] Normal: Báo cáo tồn theo lô/date.
+[P650] Normal: Báo cáo hàng ở khu chờ xuất.
+[P651] Normal: Báo cáo nhập hàng.
+[P652] Normal: Báo cáo phiếu nhập chưa khớp.
+[P653] Normal: Báo cáo tồn tạm.
+[P654] Normal: Báo cáo sản phẩm tạm.
+[P655] Normal: Báo cáo xuất kho tương đối.
+[P656] Normal: Báo cáo bình quân xuất hàng.
+[P657] Normal: Báo cáo tốc độ luân chuyển.
+[P658] Normal: Báo cáo gợi ý nhập hàng.
+[P659] Heading 2: XIV. Các điểm kiểm soát chống sai sót
+[P660] Heading 2: 1. Kiểm soát khi tạo pallet
+[P661] Normal: App phải kiểm:
+[P662] Normal: Pallet có mã tự sinh hợp lệ không?
+[P663] Normal: Pallet có ít nhất một dòng hàng không?
+[P664] Normal: Mã hàng có tồn tại trong danh mục không?
+[P665] Normal: Nếu là mã tạm thì đã gắn trạng thái chờ kế toán xử lý chưa?
+[P666] Normal: Date đã nhập chưa nếu hàng bắt buộc quản lý hạn sử dụng?
+[P667] Heading 2: 2. Kiểm soát khi xác nhận pallet
+[P668] Normal: App phải kiểm:
+[P669] Normal: Mã hàng, số lượng, lô/date đã đầy đủ chưa?
+[P670] Normal: Có dòng hàng nào thiếu thông tin không?
+[P671] Normal: Có mã hàng ngoài phiếu nhập không?
+[P672] Normal: Có chênh lệch so với phiếu yêu cầu nhập không?
+[P673] Heading 2: 3. Kiểm soát khi xe nâng đưa pallet vào vị trí
+[P674] Normal: App phải kiểm:
+[P675] Normal: Pallet đã được thủ kho xác nhận chưa?
+[P676] Normal: Pallet có đang ở trạng thái chờ đưa vào vị trí không?
+[P677] Normal: Vị trí đích có hợp lệ không?
+[P678] Normal: Vị trí đích có bị khóa không?
+[P679] Heading 2: 4. Kiểm soát khi chuyển vị trí chứa sang vị trí chứa
+[P680] Normal: App phải đảm bảo:
+[P681] Normal: Mã hàng không đổi
+[P682] Normal: Số lượng không đổi
+[P683] Normal: Lô/date không đổi
+[P684] Normal: Tổng tồn không đổi
+[P685] Heading 2: 5. Kiểm soát khi chuyển sang khu chờ xuất
+[P686] Normal: App phải ghi nhận:
+[P687] Normal: Giảm tồn tại vị trí chứa
+[P688] Normal: Tăng tồn tại khu chờ xuất
+[P689] Normal: Ghi nhận xuất kho tương đối
+[P690] Normal: Đồng thời kiểm:
+[P691] Normal: Số lượng chuyển không vượt quá số lượng tại vị trí
+[P692] Heading 2: 6. Kiểm soát khi trả hàng từ khu chờ xuất về vị trí chứa
+[P693] Normal: App phải lưu lịch sử:
+[P694] Normal: Ai cập nhật.
+[P695] Normal: Cập nhật lúc nào.
+[P696] Normal: Mã hàng trước/sau nếu có thay đổi.
+[P697] Normal: Số lượng trước/sau.
+[P698] Normal: Lô/date trước/sau.
+[P699] Normal: Lý do trả về.
+[P700] Normal: Vị trí trả về.
+[P701] Heading 2: 7. Kiểm soát khi kiểm kê
+[P702] Normal: App phải tính cả:
+[P703] Normal: Hàng tại vị trí chứa
+[P704] Normal: +
+[P705] Normal: Hàng tại khu vực chờ xuất
+[P706] Normal: Nếu bỏ qua khu chờ xuất, tồn thực tế sẽ bị sai.
+[P707] Heading 2: XV. Luồng tổng thể chính thức
+[P708] Heading 2: 1. Luồng nhập hàng có phiếu
+[P709] Normal: Kế toán khai báo sản phẩm chuẩn
+[P710] Normal: → Kế toán lập phiếu yêu cầu nhập
+[P711] Normal: → Thủ kho tiếp nhận phiếu
+[P712] Normal: → Hàng về, bốc xếp xuống pallet
+[P713] Normal: → Thủ kho bấm tạo pallet
+[P714] Normal: → App tự sinh mã pallet theo PLYYMMDD.STT
+[P715] Normal: → Thủ kho kiểm đếm và cập nhật chi tiết pallet
+[P716] Normal: → Một pallet có thể có nhiều mã hàng, nhiều lô/date
+[P717] Normal: → App đối chiếu với phiếu yêu cầu nhập
+[P718] Normal: → Thủ kho xác nhận pallet
+[P719] Normal: → App khóa mã hàng, số lượng, lô, date
+[P720] Normal: → Pallet chuyển sang phân hệ xe nâng
+[P721] Normal: → Xe nâng đưa pallet vào vị trí trống
+[P722] Normal: → Xe nâng cập nhật vị trí chứa thực tế
+[P723] Normal: → App cập nhật tồn kho theo pallet, mã hàng, lô/date và vị trí
+[P724] Normal: → Kế toán kho chốt phiếu nhập
+[P725] Heading 2: 2. Luồng nhập đột xuất
+[P726] Normal: Hàng về đột xuất chưa có phiếu
+[P727] Normal: → Thủ kho vào phân hệ nhập đột xuất
+[P728] Normal: → Tạo phiếu nhập tạm
+[P729] Normal: → Bấm tạo pallet, app tự sinh mã pallet
+[P730] Normal: → Thủ kho kiểm đếm hàng
+[P731] Normal: → Nếu hàng chưa có mã, thủ kho tạo mã hàng tạm và tên rút gọn
+[P732] Normal: → Thủ kho xác nhận pallet tạm
+[P733] Normal: → Xe nâng đưa pallet tạm vào vị trí chứa
+[P734] Normal: → App ghi nhận tồn tạm
+[P735] Normal: → Kế toán kho xử lý sau
+[P736] Normal: → Kế toán chuẩn hóa mã hàng, bổ sung chứng từ, tạo/liên kết phiếu nhập
+[P737] Normal: → Tồn tạm chuyển thành tồn chính thức
+[P738] Normal: → Phiếu nhập hoàn thành
+[P739] Heading 2: 3. Luồng chuyển vị trí chứa sang vị trí chứa
+[P740] Normal: Xe nâng chọn pallet/hàng tại vị trí nguồn
+[P741] Normal: → App hiển thị chi tiết pallet nhưng khóa mã hàng, số lượng, lô, date
+[P742] Normal: → Xe nâng chuyển sang vị trí đích
+[P743] Normal: → Xe nâng cập nhật vị trí đích
+[P744] Normal: → App giảm tồn ở vị trí nguồn
+[P745] Normal: → App tăng tồn ở vị trí đích
+[P746] Normal: → Tổng tồn không đổi
+[P747] Heading 2: 4. Luồng chuyển vị trí chứa sang khu chờ xuất
+[P748] Normal: Xe nâng chọn mã hàng/pallet/vị trí cần rút
+[P749] Normal: → App hiển thị vị trí đang có hàng
+[P750] Normal: → App ưu tiên date cận nhất trước
+[P751] Normal: → Xe nâng rút hàng khỏi vị trí chứa
+[P752] Normal: → Xe nâng chuyển sang khu vực chờ xuất
+[P753] Normal: → App giảm tồn tại vị trí chứa
+[P754] Normal: → App tăng tồn tại khu vực chờ xuất
+[P755] Normal: → App ghi nhận số lượng này là xuất kho tương đối
+[P756] Normal: → Dữ liệu dùng cho báo cáo tốc độ luân chuyển và gợi ý nhập hàng
+[P757] Heading 2: 5. Luồng chuyển từ khu chờ xuất về vị trí chứa
+[P758] Normal: Hàng ở khu chờ xuất không xuất hết hoặc còn dư
+[P759] Normal: → Người được phân quyền chọn nghiệp vụ trả hàng về vị trí chứa
+[P760] Normal: → Kiểm lại mã hàng, số lượng, lô, date thực tế còn lại
+[P761] Normal: → Được phép cập nhật mã hàng, số lượng, lô/date
+[P762] Normal: → Chọn vị trí chứa mới
+[P763] Normal: → Chuyển hàng về vị trí chứa
+[P764] Normal: → App giảm tồn khu chờ xuất
+[P765] Normal: → App tăng tồn vị trí chứa
+[P766] Normal: → Ghi nhận lịch sử trả về từ khu chờ xuất
+[P767] Heading 2: 6. Luồng kiểm kê
+[P768] Normal: Kiểm kê theo vị trí:
+[P769] Normal: Người kiểm chọn/quét vị trí
+[P770] Normal: → App hiển thị pallet, mã hàng, lô/date tại vị trí
+[P771] Normal: → Người kiểm ghi nhận số lượng thực tế
+[P772] Normal: → App so sánh với hệ thống
+[P773] Normal: → Ghi nhận chênh lệch
+[P774] Normal: Kiểm kê theo mã hàng:
+[P775] Normal: Người kiểm chọn mã hàng
+[P776] Normal: → App hiển thị tất cả vị trí, pallet, lô/date có mã hàng đó
+[P777] Normal: → Người kiểm đi từng vị trí để kiểm
+[P778] Normal: → App tổng hợp tồn thực tế theo mã hàng
+[P779] Normal: → App so sánh với tồn hệ thống
+[P780] Normal: → Ghi nhận chênh lệch
+[P781] Heading 2: XVI. Kết luận chính thức
+[P782] Normal: Mini app này được thiết kế như một hệ thống quản lý kho vận hành theo mô hình:
+[P783] Normal: Pallet → Dòng hàng → Lô/Date → Vị trí
+[P784] Normal: Các điểm cốt lõi cần giữ khi phát triển:
+[P785] Normal: Mã pallet do thủ kho kích hoạt và hệ thống tự sinh.
+[P786] Normal: Một pallet có thể có nhiều mã hàng, nhiều lô/date.
+[P787] Normal: Thủ kho chịu trách nhiệm kiểm hàng và xác nhận nội dung pallet.
+[P788] Normal: Xe nâng chịu trách nhiệm cập nhật vị trí thực tế.
+[P789] Normal: Xe nâng không được sửa mã hàng, số lượng, lô/date khi chuyển vị trí thông thường.
+[P790] Normal: Chỉ khi trả hàng từ khu chờ xuất về vị trí chứa mới được cập nhật lại thông tin thực tế theo phân quyền.
+[P791] Normal: Chuyển từ vị trí chứa sang khu chờ xuất được ghi nhận là xuất kho tương đối.
+[P792] Normal: Xuất kho tương đối dùng để tính tốc độ luân chuyển, bình quân xuất hàng, số ngày tồn kho và gợi ý nhập hàng.
+[P793] Normal: Kiểm kê phải hỗ trợ cả kiểm theo vị trí và kiểm theo mã hàng.
+[P794] Normal: Khi kiểm kê phải tính cả hàng ở vị trí chứa và hàng ở khu vực chờ xuất.
+[P796] Normal: Quan điểm triển khai: phần quan trọng nhất không phải là giao diện, mà là thiết kế đúng dữ liệu ngay từ đầu. Cần giữ đúng cấu trúcpallet nhiều dòng hàng, nhiều lô/date, nhiều trạng thái vị trí. Nếu làm đúng phần lõi này, mini app có thể mở rộng dần thành hệ thống WMS mini rất phù hợp cho kho lớn.
+
+=== TABLE 0 ===
+  Row 0: ['Pallet', 'Mã hàng', 'Lô', 'Date', 'Số lượng']
+  Row 1: ['PL260429.011', 'SKU001', 'L001', '30/09/2026', '20']
+  Row 2: ['PL260429.011', 'SKU001', 'L002', '30/12/2026', '15']
+  Row 3: ['PL260429.011', 'SKU002', 'L010', '15/08/2026', '10']
+  Row 4: ['PL260429.011', 'SKU003', 'Không lô', 'Không date', '5']
+
+=== TABLE 1 ===
+  Row 0: ['Trường thông tin', 'Nội dung']
+  Row 1: ['Mã hàng/SKU', 'Mã định danh sản phẩm']
+  Row 2: ['Tên hàng đầy đủ', 'Tên chính thức']
+  Row 3: ['Tên rút gọn', 'Tên dùng nhanh trên app']
+  Row 4: ['Đơn vị tính', 'Thùng, kiện, chai, gói...']
+  Row 5: ['Quy cách', 'Ví dụ 24 chai/thùng']
+  Row 6: ['Mã vạch/mã in trên vỏ thùng', 'Nếu có']
+  Row 7: ['Nhóm hàng', 'Phân loại sản phẩm']
+  Row 8: ['Có quản lý lô không', 'Có/Không']
+  Row 9: ['Có quản lý hạn sử dụng không', 'Có/Không']
+  Row 10: ['Trạng thái', 'Đang dùng, tạm khóa, ngừng dùng, chờ hoàn thiện']
+
+=== TABLE 2 ===
+  Row 0: ['Thành phần', 'Ý nghĩa']
+  Row 1: ['PL', 'Ký hiệu pallet']
+  Row 2: ['YY', 'Hai số cuối của năm']
+  Row 3: ['MM', 'Tháng']
+  Row 4: ['DD', 'Ngày']
+  Row 5: ['STT', 'Số thứ tự pallet được tạo trong ngày']
+
+=== TABLE 3 ===
+  Row 0: ['Thành phần', 'Giá trị']
+  Row 1: ['PL', 'Pallet']
+  Row 2: ['26', 'Năm 2026']
+  Row 3: ['04', 'Tháng 04']
+  Row 4: ['29', 'Ngày 29']
+  Row 5: ['011', 'Pallet thứ 11 trong ngày']
+
+=== TABLE 4 ===
+  Row 0: ['Trường thông tin', 'Nội dung']
+  Row 1: ['Mã phiếu nhập', 'Mã chứng từ nhập']
+  Row 2: ['Loại nhập', 'Nhập nhà cung cấp / Nhập hàng trả lại']
+  Row 3: ['Nhà cung cấp / Nguồn nhập', 'Đối tượng giao hàng']
+  Row 4: ['Ngày dự kiến nhập', 'Ngày hàng về']
+  Row 5: ['Kho nhận', 'Kho nhập hàng']
+  Row 6: ['Danh sách mã hàng', 'Các sản phẩm cần nhập']
+  Row 7: ['Số lượng yêu cầu nhập', 'Số lượng theo đơn']
+  Row 8: ['Ghi chú', 'Nếu có']
+
+=== TABLE 5 ===
+  Row 0: ['Trường', 'Nội dung']
+  Row 1: ['Mã hàng', 'SKU']
+  Row 2: ['Tên hàng', 'Tên sản phẩm']
+  Row 3: ['Số lượng', 'Số lượng thực tế']
+  Row 4: ['Lô hàng', 'Nếu có']
+  Row 5: ['Date', 'Hạn sử dụng nếu có']
+  Row 6: ['Đơn vị tính', 'Thùng, kiện, chai...']
+  Row 7: ['Ghi chú', 'Nếu có bất thường']
+
+=== TABLE 6 ===
+  Row 0: ['Mã hàng', 'Lô', 'Date', 'Số lượng']
+  Row 1: ['SKU001', 'L001', '30/09/2026', '20']
+  Row 2: ['SKU001', 'L002', '30/12/2026', '15']
+
+=== TABLE 7 ===
+  Row 0: ['Nội dung kiểm tra', 'Mục đích']
+  Row 1: ['Mã hàng có nằm trong phiếu không', 'Phát hiện hàng ngoài phiếu']
+  Row 2: ['Số lượng thực nhập', 'So với số yêu cầu nhập']
+  Row 3: ['Lô/date đã nhập đủ chưa', 'Kiểm soát hạn sử dụng']
+  Row 4: ['Có hàng tạm không', 'Chuyển kế toán xử lý']
+  Row 5: ['Có chênh lệch thừa/thiếu không', 'Cảnh báo xử lý']
+
+=== TABLE 8 ===
+  Row 0: ['Tình huống', 'Trạng thái']
+  Row 1: ['Khớp số', 'Đã khớp']
+  Row 2: ['Nhập thiếu', 'Có chênh lệch thiếu']
+  Row 3: ['Nhập thừa', 'Có chênh lệch thừa']
+  Row 4: ['Có mã ngoài phiếu', 'Hàng phát sinh']
+  Row 5: ['Có mã hàng tạm', 'Chờ kế toán chuẩn hóa']
+
+=== TABLE 9 ===
+  Row 0: ['Mã pallet', 'Tổng số dòng hàng', 'Tổng số lượng', 'Date gần nhất', 'Trạng thái']
+  Row 1: ['PL260429.011', '4', '50', '15/08/2026', 'Chờ đưa vào vị trí']
+
+=== TABLE 10 ===
+  Row 0: ['Trường', 'Nội dung']
+  Row 1: ['Nguồn hàng', 'Nhà cung cấp / hàng trả lại / nguồn khác']
+  Row 2: ['Người giao hàng', 'Nếu có']
+  Row 3: ['Ngày giờ nhận', 'Thời điểm nhận']
+  Row 4: ['Lý do nhập đột xuất', 'Bắt buộc']
+  Row 5: ['Ảnh chứng từ', 'Nếu có']
+  Row 6: ['Ghi chú', 'Nếu có']
+
+=== TABLE 11 ===
+  Row 0: ['Trường', 'Bắt buộc']
+  Row 1: ['Mã hàng tạm', 'Có']
+  Row 2: ['Tên rút gọn', 'Có']
+  Row 3: ['Đơn vị tính tạm', 'Có']
+  Row 4: ['Ảnh hàng/vỏ thùng', 'Nên có']
+  Row 5: ['Ghi chú', 'Nên có']
+
+=== TABLE 12 ===
+  Row 0: ['Mã hàng', 'Số lượng', 'Date', 'Vị trí']
+  Row 1: ['SKU001', '100', '30/09/2026', 'A-01']
+
+=== TABLE 13 ===
+  Row 0: ['Mã hàng', 'Số lượng', 'Date', 'Vị trí']
+  Row 1: ['SKU001', '100', '30/09/2026', 'Khu chờ xuất']
+
+=== TABLE 14 ===
+  Row 0: ['Mã hàng', 'Số lượng trả về', 'Date', 'Vị trí mới']
+  Row 1: ['SKU001', '30', '30/09/2026', 'B-03']
+
+=== TABLE 15 ===
+  Row 0: ['Ưu tiên', 'Mã hàng', 'Vị trí', 'Số lượng', 'Date']
+  Row 1: ['1', 'SKU001', 'B-02-01', '40', '15/08/2026']
+  Row 2: ['2', 'SKU001', 'A-01-03', '100', '30/09/2026']
+  Row 3: ['3', 'SKU001', 'C-05-02', '80', '30/12/2026']
+
+=== TABLE 16 ===
+  Row 0: ['Vị trí', 'Pallet', 'Mã hàng', 'Date', 'Số lượng hệ thống', 'Số lượng thực tế']
+  Row 1: ['A-01', 'PL260429.011', 'SKU001', '30/09/2026', '20', '20']
+  Row 2: ['A-01', 'PL260429.011', 'SKU001', '30/12/2026', '15', '15']
+  Row 3: ['A-01', 'PL260429.011', 'SKU002', '15/08/2026', '10', '9']
+
+=== TABLE 17 ===
+  Row 0: ['Vị trí', 'Pallet', 'Date', 'Số lượng hệ thống', 'Trạng thái kiểm']
+  Row 1: ['A-01', 'PL260429.011', '30/09/2026', '20', 'Chưa kiểm']
+  Row 2: ['A-01', 'PL260429.011', '30/12/2026', '15', 'Chưa kiểm']
+  Row 3: ['B-03', 'PL260429.020', '15/08/2026', '40', 'Chưa kiểm']
+  Row 4: ['Khu chờ xuất', 'PL260429.099', '30/09/2026', '30', 'Chưa kiểm']
+
+=== TABLE 18 ===
+  Row 0: ['Chức năng', 'Kế toán kho', 'Thủ kho', 'Xe nâng', 'Người kiểm kê', 'Quản lý']
+  Row 1: ['Khai báo sản phẩm chuẩn', 'Có', 'Không/Có giới hạn', 'Không', 'Không', 'Có']
+  Row 2: ['Tạo mã hàng tạm', 'Xem/Duyệt', 'Có', 'Không', 'Không', 'Có']
+  Row 3: ['Lập phiếu nhập chuẩn', 'Có', 'Xem', 'Không', 'Không', 'Có']
+  Row 4: ['Tạo phiếu nhập tạm', 'Xem/Duyệt', 'Có', 'Không', 'Không', 'Có']
+  Row 5: ['Kiểm đếm hàng nhập', 'Có thể', 'Có', 'Không', 'Không', 'Có']
+  Row 6: ['Tạo pallet', 'Có thể', 'Có', 'Không', 'Không', 'Có']
+  Row 7: ['Sửa pallet trước khi xác nhận', 'Có', 'Có', 'Không', 'Không', 'Có']
+  Row 8: ['Sửa pallet sau khi xác nhận', 'Có quyền đặc biệt', 'Có quyền đặc biệt', 'Không', 'Không', 'Có']
+  Row 9: ['Đưa pallet vào vị trí', 'Không', 'Theo dõi', 'Có', 'Không', 'Có']
+  Row 10: ['Chuyển vị trí chứa sang vị trí chứa', 'Không', 'Theo dõi/Tạo yêu cầu', 'Có', 'Không', 'Có']
+  Row 11: ['Chuyển vị trí chứa sang khu chờ xuất', 'Không', 'Theo dõi', 'Có', 'Không', 'Có']
+  Row 12: ['Chuyển khu chờ xuất về vị trí chứa', 'Có thể kiểm soát', 'Có thể xác nhận', 'Có nếu được phân quyền', 'Không', 'Có']
+  Row 13: ['Cập nhật mã/số lượng/date khi trả từ chờ xuất về', 'Có thể', 'Có thể', 'Chỉ khi có quyền', 'Không', 'Có']
+  Row 14: ['Kiểm kê theo vị trí', 'Không', 'Có thể', 'Không', 'Có', 'Có']
+  Row 15: ['Kiểm kê theo mã hàng', 'Không', 'Có thể', 'Không', 'Có', 'Có']
+  Row 16: ['Chốt phiếu nhập', 'Có', 'Không', 'Không', 'Không', 'Có']
+  Row 17: ['Xem báo cáo tồn kho', 'Có', 'Có', 'Giới hạn', 'Giới hạn', 'Có']
+  Row 18: ['Xem báo cáo xuất tương đối', 'Có', 'Có', 'Giới hạn', 'Không', 'Có']
+
+=== TABLE 19 ===
+  Row 0: ['Mã hàng', 'Tên hàng', 'Lô', 'Date', 'Số lượng']
+  Row 1: ['SKU001', 'Nước suối', 'L001', '30/09/2026', '20']
+  Row 2: ['SKU001', 'Nước suối', 'L002', '30/12/2026', '15']
+  Row 3: ['SKU002', 'Mì gói', 'L010', '15/08/2026', '10']
